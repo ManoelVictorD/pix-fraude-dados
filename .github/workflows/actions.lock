@@ -14,6 +14,11 @@
 # fixado: nenhuma das 7 ações é composta por outras actions (todas node20,
 # exceto codeql-action, cuja action.yml raiz é composite só com passos
 # `run:`, sem `uses:`) — por isso não há entradas `uses:` neste lockfile.
+# ATUALIZAÇÃO (2026-12-09, auditoria dupla): trivy-action v0.36.0,
+# zizmor-action v0.9.0 e suas transitivas verificados do mesmo modo
+# (tag → commit via /git/ref/tags, action.yaml lido no commit fixado).
+# O upload-sarif do Semgrep usa o mesmo commit do codeql-action v3.39.5
+# já listado (mesmo repo, sem entrada nova).
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
@@ -21,15 +26,32 @@ workflows:
         - 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065'
         - 'gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7'
         - 'github/codeql-action@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6'
+        - 'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25'
+        - 'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3'
         - 'actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48'
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
         - 'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde'
 dependencies:
+    'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
+        ref: 'v5.0.5'
+        commit: 'sha1-27d5ce7f107fe9357f9df03efb73ab90386fccae'
+        owner_id: 44036562
+        repo_id: 215566462
+    'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb':
+        ref: 'v5.0.1'
+        commit: 'sha1-9255dc7a253b0ccc959486e2bca901246202afeb'
+        owner_id: 44036562
+        repo_id: 215566462
     'actions/checkout@11d5960a326750d5838078e36cf38b85af677262':
         ref: 'v4.4.0'
         commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
+        owner_id: 44036562
+        repo_id: 197814629
+    'actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8':
+        ref: 'v6.0.1'
+        commit: 'sha1-8e8c483db84b4bee98b60c0593521ed34d9990e8'
         owner_id: 44036562
         repo_id: 197814629
     'actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48':
@@ -47,11 +69,32 @@ dependencies:
         commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
         owner_id: 44036562
         repo_id: 192625955
+    'aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514':
+        ref: 'v0.2.6'
+        commit: 'sha1-3fb12ec12f41e471780db15c232d5dd185dcb514'
+        owner_id: 12783832
+        repo_id: 869952525
+        uses:
+            - 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb'
+            - 'actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8'
+    'aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25':
+        ref: 'v0.36.0'
+        commit: 'sha1-ed142fd0673e97e23eac54620cfb913e5ce36c25'
+        owner_id: 12783832
+        repo_id: 268833180
+        uses:
+            - 'aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514'
+            - 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae'
     'gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7':
         ref: 'v2.3.9'
         commit: 'sha1-ff98106e4c7b2bc287b24eaf42907196329070c7'
         owner_id: 90395851
         repo_id: 242854909
+    'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066':
+        ref: 'v4.39.3'
+        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
+        owner_id: 9919
+        repo_id: 259445878
     'github/codeql-action@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6':
         ref: 'v3.39.5'
         commit: 'sha1-74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6'
@@ -62,3 +105,10 @@ dependencies:
         commit: 'sha1-05b42c624433fc40578a4040d5cf5e36ddca8cde'
         owner_id: 67707773
         repo_id: 421101922
+    'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3':
+        ref: 'v0.9.0'
+        commit: 'sha1-bd12b495c90993a4301c73398142281a61499af3'
+        owner_id: 210636713
+        repo_id: 985558803
+        uses:
+            - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'

@@ -1,7 +1,7 @@
 # CI — pix-fraude-dados
 # Jobs bloqueantes (baseline A1/A2/A3/A12/A16/A17/A34):
-# build+testes, Gitleaks, pip-audit, CodeQL (security-extended),
-# dependency review (PRs), verificação do actions.lock e SBOM.
+# build+testes, Gitleaks, pip-audit, Semgrep (SAST) + SARIF, CodeQL (security-extended),
+# Trivy, Zizmor, dependency review (PRs), verificação do actions.lock e SBOM.
 # Todas as actions de terceiros fixadas por SHA (A17).
 
 name: CI
@@ -46,11 +46,14 @@ jobs:
           python scripts/render_report.py --data 2026-12-09
       - name: Verificar metricas.json commitado == recalculado
         run: diff -u data/processed/metricas.json /tmp/metricas_reconstruidas.json
+      # A2 — sem mascaramento de falha: cada checagem falha de verdade
+      # quando encontra o problema (o grep -q já falha quando casa; o
+      # último grep -q falha quando NÃO casa o Content-Security-Policy).
       - name: Verificar relatório (sem script, sem http://, sem frame-ancestors)
         run: |
-          test "$(grep -c '<script' report/index.html || true)" = "0"
-          test -z "$(grep -o 'http://' report/index.html || true)"
-          test -z "$(grep -o 'frame-ancestors' report/index.html || true)"
+          if grep -q '<script' report/index.html; then echo "ERRO: <script> em report/index.html"; exit 1; fi
+          if grep -q 'http://' report/index.html; then echo "ERRO: http:// em report/index.html"; exit 1; fi
+          if grep -q 'frame-ancestors' report/index.html; then echo "ERRO: frame-ancestors em report/index.html"; exit 1; fi
           grep -q "Content-Security-Policy" report/index.html
 
   gitleaks:
@@ -110,6 +113,69 @@ jobs:
         uses: github/codeql-action/autobuild@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
       - name: Analisar
         uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+
+  semgrep:
+    name: Semgrep (SAST) + SARIF
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # Semgrep por versão pinada (1.188.0). Pin por hash no PyPI foi
+      # avaliado e descartado: o semgrep 1.188.0 exige mcp==1.29.0 exato e
+      # um requirements com --require-hashes criava alerta HIGH do
+      # Dependabot que não pode ser corrigido sem trocar o semgrep.
+      # A mitigação é o pin de versão (mesmo padrão de brasil-mcp e
+      # avaliacao-google).
+      - name: Instalar Semgrep
+        run: pipx install semgrep==1.188.0
+      - name: Semgrep — varredura SAST (ERROR bloqueia)
+        run: semgrep scan --config auto --severity ERROR --error --sarif --output semgrep.sarif --exclude node_modules --exclude dist --exclude package-lock.json --exclude target --exclude .pio --exclude coverage
+      - name: Enviar SARIF ao code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+        with:
+          sarif_file: semgrep.sarif
+
+  trivy:
+    name: Trivy (dependências)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Trivy — varredura do repositório
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
+
+  zizmor:
+    name: Zizmor (auditoria dos workflows)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Auditar workflows com zizmor
+        uses: zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3 # v0.9.0
+        with:
+          inputs: .github/workflows/
+          advanced-security: false
+          online-audits: false
 
   dependency-review:
     name: dependency review (PRs)
