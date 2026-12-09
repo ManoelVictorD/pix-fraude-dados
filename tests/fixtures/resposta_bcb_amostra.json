@@ -1,0 +1,30 @@
+{
+  "value": [
+    {
+      "AnoMes": 202609,
+      "QtdePixcontestados": 3746847,
+      "Qtdecontestacoesaceitas": 274814,
+      "Qtdecontestacoesrejeitadas": 3472033,
+      "Qtdecontestacoesaceitasacada100mil": 3.833,
+      "QtdeUsuarioscommarcacoesdefraude": 89890,
+      "QtdeChavesPixcommarcacoesdefraude": 91665,
+      "ValorPixcontestadosaceitos": 733105764.2,
+      "QuantidadedevolvidaintegralmentepormeiodoMED": 35473,
+      "ValorPixdevolvidosintegralmente": 67027015.91,
+      "QuantidadedevolvidaparcialmentepormeiodoMED": 60591,
+      "ValorPixdevolvidosparcialmente": 39276369.26,
+      "ValorPixresidualnaodevolvido": 217698672.52,
+      "Quantidadedenaodevolvidossaldoinsuficiente": 148395,
+      "ValorPixnaodevolvidossaldoinsuficiente": 311632620.18,
+      "Quantidadedenaodevolvidoscontaencerrada": 16782,
+      "Valornaodevolvidoscontaencerrada": 30040059.08,
+      "Quantidadedenaodevolvidosmotivosdiversos": 13573,
+      "ValorPixnaodevolvidosmotivosdiversos": 67431027.25,
+      "PercentualdeDevolucao": 14.5,
+      "QtdePixbloqueadoscautelarmenteeliberados": 1077041,
+      "ValorPixbloqueadoscautelarmenteeliberados": 4575758508.94,
+      "QtdePixbloqueadoscautelarmenteedevolvidos": 536564,
+      "ValorPixbloqueadoscautelarmenteedevolvidos": 236752882.4
+    }
+  ]
+}

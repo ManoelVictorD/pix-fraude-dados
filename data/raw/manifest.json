@@ -1,0 +1,45 @@
+{
+  "coletado_em": "2026-12-09T05:19:29.069432+00:00",
+  "fontes": [
+    {
+      "recurso": "EstatisticasFraudesPix",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/EstatisticasFraudesPix",
+      "dataset": "https://dadosabertos.bcb.gov.br/dataset/pix",
+      "licenca": "ODbL"
+    },
+    {
+      "recurso": "PixUsuariosCadastradosDICT",
+      "url": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/PixUsuariosCadastradosDICT",
+      "dataset": "https://dadosabertos.bcb.gov.br/dataset/pix",
+      "licenca": "ODbL"
+    }
+  ],
+  "intervalo_coletado": {
+    "inicio": 202201,
+    "fim": 202610
+  },
+  "discrepancias_dentro_da_tolerancia": [
+    {
+      "ano_mes": 202602,
+      "diferenca_unidades": 1
+    },
+    {
+      "ano_mes": 202604,
+      "diferenca_unidades": 4
+    },
+    {
+      "ano_mes": 202605,
+      "diferenca_unidades": 2
+    }
+  ],
+  "arquivos": {
+    "bcb_fraudes_pix.json": {
+      "linhas": 58,
+      "sha256": "357fdc8efe10e8107da7b4f31d7b6b2af1f5285985c2687733bc18409810f8e8"
+    },
+    "bcb_usuarios_dict.json": {
+      "linhas": 73,
+      "sha256": "a16866634a9c8f5a8177d770f46afca3d6eb005853e32c5f75616af7d18084a4"
+    }
+  }
+}
