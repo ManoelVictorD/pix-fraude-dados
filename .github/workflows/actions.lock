@@ -21,7 +21,8 @@ workflows:
         - 'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde'
+        - 'github/codeql-action@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6'
+        - 'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5'
     '.github/workflows/secret-scan.yml':
         - 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803'
         - 'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
@@ -119,6 +120,11 @@ dependencies:
     'ossf/scorecard-action@05b42c624433fc40578a4040d5cf5e36ddca8cde':
         ref: 'v2.4.2'
         commit: 'sha1-05b42c624433fc40578a4040d5cf5e36ddca8cde'
+        owner_id: 67707773
+        repo_id: 421101922
+    'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5':
+        ref: 'v2.6.0'
+        commit: 'sha1-23f22cd43608bae7a1f1fa2603d7314dee9538a5'
         owner_id: 67707773
         repo_id: 421101922
     'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd':

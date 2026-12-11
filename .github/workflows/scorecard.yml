@@ -1,13 +1,15 @@
-# OSSF Scorecard — mede a postura de segurança da cadeia de suprimentos
-# (branch protection, dependências fixadas, CI, etc.).
+# OSSF Scorecard — postura de segurança da cadeia de suprimentos (A18, P2).
+# Workflow separado do CI: o resultado alimenta a aba Security e não
+# bloqueia o build.
+
 name: Scorecard
 
 on:
   branch_protection_rule:
-  schedule:
-    - cron: "0 6 * * 1" # toda segunda, 06:00 UTC
   push:
     branches: [main]
+  schedule:
+    - cron: "30 3 * * 1"
 
 permissions: read-all
 
@@ -18,12 +20,14 @@ jobs:
     permissions:
       security-events: write
       id-token: write
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: OSSF Scorecard
+      - name: Scorecard
         uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
@@ -31,6 +35,6 @@ jobs:
           publish_results: true
 
       - name: Enviar SARIF ao code scanning
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: results.sarif
