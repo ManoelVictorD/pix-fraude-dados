@@ -33,3 +33,8 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+
+      - name: Enviar SARIF ao code scanning
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
+        with:
+          sarif_file: results.sarif
