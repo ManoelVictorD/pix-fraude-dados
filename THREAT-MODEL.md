@@ -93,3 +93,10 @@ e a seção 2 passa a valer integralmente.
    o relatório traz a data de geração e o manifesto permite rastrear a coleta.
 4. **Segredo vazado (se um dia existir):** revogar/rotacionar primeiro, remover
    do histórico depois (nunca o inverso).
+
+## Canary token (A49)
+
+- **Status: PLANTADA 11/12/2026.** URL: http://canarytokens.com/traffic/about/kz7lzfrkyvud0ce5g3bdpsf0v/contact.php — alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial).
+- **Como foi plantada:** token do tipo URL gerado em canarytokens.org em 11/12/2026, com o memo `pix-fraude-dados-readme`; URL colada no README (seção Segurança) e registrada aqui.
+- **Gatilho de revisita:** se o alerta não chegar num teste de disparo, revisar o token no canarytokens.org.
+- **NUNCA plantar canary do tipo credencial** (chave falsa): ela tripularia o A1 (Gitleaks) e enfraqueceria a detecção de segredos reais.

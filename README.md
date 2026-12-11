@@ -125,7 +125,7 @@ pix-fraude-dados/
 - Sem rede em tempo de execução (só a coleta, com host fixo e teto de resposta);
   validação fail-closed de toda linha do BCB; sem dado pessoal (o dataset é agregado).
 - Detalhes: `SECURITY.md` e `THREAT-MODEL.md`.
-
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/traffic/about/kz7lzfrkyvud0ce5g3bdpsf0v/contact.php — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 ## Versão do Python
 
 O runtime de desenvolvimento desta VM é o **Python 3.12.3** (o único disponível no
