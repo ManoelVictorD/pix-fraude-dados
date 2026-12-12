@@ -39,7 +39,12 @@ class ErroBCB(RuntimeError):
 
 def meses_entre(inicio: int, fim: int) -> list[int]:
     """Lista de AAAAMM entre inicio e fim (inclusive), validada."""
-    if not (isinstance(inicio, int) and isinstance(fim, int)):
+    if not (
+        isinstance(inicio, int)
+        and not isinstance(inicio, bool)
+        and isinstance(fim, int)
+        and not isinstance(fim, bool)
+    ):
         raise ValueError("inicio e fim devem ser inteiros AAAAMM")
     if inicio % 100 < 1 or inicio % 100 > 12 or fim % 100 < 1 or fim % 100 > 12:
         raise ValueError(f"AAAAMM inválido: {inicio}..{fim}")
@@ -55,6 +60,15 @@ def meses_entre(inicio: int, fim: int) -> list[int]:
     return meses
 
 
+class _RedirectRestrito(urllib.request.HTTPRedirectHandler):
+    """Redirect só dentro do host permitido (SSRF de cliente)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://" + HOST_PERMITIDO + "/"):
+            raise ErroBCB(f"redirect para fora do host permitido: {newurl}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _buscar_json(url: str) -> dict:
     """GET HTTPS com timeout, retry e teto de tamanho. Retorna o JSON."""
     if not url.startswith("https://" + HOST_PERMITIDO + "/"):
@@ -65,9 +79,12 @@ def _buscar_json(url: str) -> dict:
             requisicao = urllib.request.Request(
                 url, headers={"Accept": "application/json"}
             )
-            with urllib.request.urlopen(
-                requisicao, timeout=TIMEOUT_SEGUNDOS
-            ) as resposta:
+            opener = urllib.request.build_opener(_RedirectRestrito())
+            with opener.open(requisicao, timeout=TIMEOUT_SEGUNDOS) as resposta:
+                if not resposta.geturl().startswith(
+                    "https://" + HOST_PERMITIDO + "/"
+                ):
+                    raise ErroBCB(f"URL final fora do host permitido: {resposta.geturl()}")
                 if resposta.status != 200:
                     raise ErroBCB(f"HTTP {resposta.status} em {url}")
                 corpo = resposta.read(TAMANHO_MAXIMO_RESPOSTA_BYTES + 1)
@@ -76,11 +93,27 @@ def _buscar_json(url: str) -> dict:
                         f"resposta maior que o teto de "
                         f"{TAMANHO_MAXIMO_RESPOSTA_BYTES} bytes em {url}"
                     )
-                dados = json.loads(corpo.decode("utf-8"))
-                if not isinstance(dados, dict) or "value" not in dados:
+                def _constante_invalida(nome: str):
+                    raise ErroBCB(f"constante JSON inválida no payload: {nome}")
+
+                dados = json.loads(
+                    corpo.decode("utf-8"), parse_constant=_constante_invalida
+                )
+                if (
+                    not isinstance(dados, dict)
+                    or "value" not in dados
+                    or not isinstance(dados["value"], list)
+                ):
                     raise ErroBCB(f"payload inesperado (sem 'value') em {url}")
                 return dados
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except ErroBCB:
+            raise
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            json.JSONDecodeError,
+            UnicodeDecodeError,
+        ) as exc:
             ultimo_erro = exc
             if tentativa < TENTATIVAS_MAXIMAS:
                 time.sleep(2**tentativa)
@@ -96,7 +129,11 @@ def buscar_fraudes_por_database(database: int) -> list[dict]:
     (não um único mês); por isso a coleta chama várias data-bases e
     deduplica por AnoMes.
     """
-    if not isinstance(database, int) or not 202001 <= database <= 202612:
+    if (
+        not isinstance(database, int)
+        or isinstance(database, bool)
+        or not 202001 <= database <= 202612
+    ):
         raise ValueError(f"Database inválida: {database!r}")
     url = (
         f"{BASE_URL}/EstatisticasFraudesPix(Database='{database}')"

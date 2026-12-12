@@ -7,6 +7,9 @@ nunca é silenciosamente descartada nem "corrigida" por adivinhação.
 
 from __future__ import annotations
 
+import datetime
+import math
+
 # Campos obrigatórios do recurso EstatisticasFraudesPix (BCB Olinda).
 CAMPOS_OBRIGATORIOS = (
     "AnoMes",
@@ -77,7 +80,11 @@ class DadoInvalidoError(ValueError):
 
 
 def _eh_numero(valor: object) -> bool:
-    return isinstance(valor, (int, float)) and not isinstance(valor, bool)
+    return (
+        isinstance(valor, (int, float))
+        and not isinstance(valor, bool)
+        and math.isfinite(valor)
+    )
 
 
 def validar_linha_fraude(linha: dict, contexto: str = "") -> dict:
@@ -195,13 +202,21 @@ def validar_linha_dict(linha: dict, contexto: str = "") -> dict:
     data = linha["DataGraficosPix"]
     if not isinstance(data, str) or len(data) != 10 or data[4] != "-":
         raise DadoInvalidoError(f"{prefixo}DataGraficosPix inválida: {data!r}")
+    try:
+        datetime.date.fromisoformat(data)
+    except ValueError:
+        raise DadoInvalidoError(f"{prefixo}DataGraficosPix inválida: {data!r}") from None
     for campo in (
         "qtdUsuariosPessoaFisica",
         "qtdUsuariosPessoaJuridica",
         "qtdUsuariosCadastradosDICTTotal",
     ):
         valor = linha[campo]
-        if not _eh_numero(valor) or valor < 0:
+        if (
+            not _eh_numero(valor)
+            or valor < 0
+            or (isinstance(valor, float) and not valor.is_integer())
+        ):
             raise DadoInvalidoError(f"{prefixo}{campo} inválido: {valor!r}")
     if (
         linha["qtdUsuariosPessoaFisica"] + linha["qtdUsuariosPessoaJuridica"]

@@ -180,6 +180,8 @@ def gerar_relatorio(
         if estudo.get("fontes_cobertura"):
             links = "".join(
                 f'<li><a href="{_esc(u)}">{_esc(u)}</a></li>'
+                if isinstance(u, str) and u.startswith("https://")
+                else f"<li>{_esc(str(u))}</li>"
                 for u in estudo["fontes_cobertura"]
             )
             fontes = f"<p>Cobertura: </p><ul>{links}</ul>"
@@ -220,7 +222,7 @@ Mecanismo Especial de Devolução (MED). Esta página mostra os números, mês a
 a partir do dado aberto do BCB — e nada além dele.</p>
 <p class="meta">Fonte dos números desta página: Banco Central do Brasil, Estatísticas de Fraudes no Pix (MED),
 API de Dados Abertos (Olinda). Cobertura: {cobertura['meses_presentes']} meses, sem lacunas.
-Gerado em {gerado_em} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
+Gerado em {_esc(str(gerado_em))} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
 </header>
 
 <main>
