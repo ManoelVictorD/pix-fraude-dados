@@ -6,6 +6,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Cooldown de 7 dias (zizmor: dependabot-cooldown): so propoe a versao
+    # 7 dias apos o lancamento; atualizacoes de seguranca ignoram o cooldown.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - dependencies
@@ -14,6 +18,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Cooldown de 7 dias (zizmor: dependabot-cooldown): so propoe a versao
+    # 7 dias apos o lancamento; atualizacoes de seguranca ignoram o cooldown.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - dependencies
