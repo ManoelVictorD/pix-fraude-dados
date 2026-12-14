@@ -15,6 +15,7 @@ Regras de segurança / resiliência (baseline A9/A10/A22):
 
 from __future__ import annotations
 
+import datetime
 import json
 import time
 import urllib.error
@@ -29,8 +30,25 @@ TAMANHO_MAXIMO_RESPOSTA_BYTES = 5 * 1024 * 1024  # 5 MB
 
 # Janela de coleta: o BCB publica a série mensal a partir de jan/2022.
 ANO_MES_INICIAL = 202201
-# Última data-base conhecida no momento da coleta (atualizar ao re-coletar).
-ANO_MES_FINAL = 202610
+# Defasagem observada da publicação mensal do BCB (em dez/2026 a última
+# data-base publicada era out/2026). O teto da coleta é DERIVADO da data
+# (auditoria 14/12), nunca um AAAAMM fixo que envelhece em silêncio nem
+# um mês futuro ainda não publicado. Se o BCB acelerar/atrasar, ajuste
+# só esta constante — a re-coleta continua validando cada linha.
+DEFASAGEM_MESES_BCB = 2
+
+
+def ano_mes_final(hoje: datetime.date | None = None) -> int:
+    """Último AAAAMM esperado como publicado: mês corrente menos a defasagem."""
+    hoje = hoje or datetime.date.today()
+    total = hoje.year * 12 + (hoje.month - 1) - DEFASAGEM_MESES_BCB
+    ano, mes = divmod(total, 12)
+    return max(ANO_MES_INICIAL, ano * 100 + mes + 1)
+
+
+# Compatibilidade: valor derivado na importação (quem precisa do teto
+# atual em execução longa deve chamar ano_mes_final()).
+ANO_MES_FINAL = ano_mes_final()
 
 
 class ErroBCB(RuntimeError):
@@ -132,7 +150,7 @@ def buscar_fraudes_por_database(database: int) -> list[dict]:
     if (
         not isinstance(database, int)
         or isinstance(database, bool)
-        or not 202001 <= database <= 202612
+        or not 202001 <= database <= (datetime.date.today().year + 1) * 100 + 12
     ):
         raise ValueError(f"Database inválida: {database!r}")
     url = (
@@ -149,7 +167,7 @@ def buscar_usuarios_dict() -> list[dict]:
 
 def coletar_fraudes(
     inicio: int = ANO_MES_INICIAL,
-    fim: int = ANO_MES_FINAL,
+    fim: int | None = None,
     buscar=buscar_fraudes_por_database,
     paralelismo: int = 4,
 ) -> list[dict]:
@@ -161,6 +179,8 @@ def coletar_fraudes(
     """
     from concurrent.futures import ThreadPoolExecutor
 
+    if fim is None:
+        fim = ano_mes_final()
     por_mes: dict[int, dict] = {}
     databases = meses_entre(inicio, fim)
     with ThreadPoolExecutor(max_workers=max(1, paralelismo)) as executor:

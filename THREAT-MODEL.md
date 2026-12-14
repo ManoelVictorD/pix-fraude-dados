@@ -107,8 +107,8 @@ Fechamento da auditoria integral: cobertura declarada **por catálogo e por
 superfície**, nunca absoluta. Catálogos: OWASP Top10 2025/ASVS 5/API 2023/
 LLM+Agentic 2026/MCP, MITRE ATT&CK/ATLAS, CWE Top25 2025, NIST CSF2/SSDF/
 AI RMF, CIS v8.1, CISA KEV, STRIDE/LINDDUN, SLSA v1.2, LGPD/ANPD.
-Superfície deste repo: auth, dados.
-Nível ASVS (A58): L2 (login/dados ou MCP/IA). Achado mapeia ASVS+OWASP+CWE.
+Superfície deste repo: dados, cliente HTTP (BCB), relatório estático. (Sem login/auth — auditoria 14/12.)
+Nível ASVS (A58): L1 aplicável (sem login; cliente HTTP + relatório estático). Achado mapeia ASVS+OWASP+CWE.
 Evidência automatizada presente: Gitleaks+TruffleHog `--results=verified,unknown` (action injeta `--fail`; repetir a flag quebra o CLI — provado em log 13/12); SBOM CycloneDX em CI; fuzz em CI.
 KEV∩inventário (A60): catálogo CISA KEV 2026.12.11 (11/12/2026) × alertas
 Dependabot abertos = **0 matches** em 13/12/2026 (alertas abertos: 0).
@@ -123,17 +123,17 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 
 | # | Ameaça (catálogo) | Aplicação | Prevenção/detecção/teste/evidência ou motivo do N/A |
 |---|---|---|---|
-| 1 | Broken Access Control/IDOR/BOLA | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 1 | Broken Access Control/IDOR/BOLA | N/A | superfície inexistente neste repo (sem login/auth/backend) — nunca por improbabilidade |
 | 2 | Misconfiguration/headers/CSP | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 3 | Supply chain/pacote malicioso | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 4 | Injection | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
-| 5 | XSS | N/A | superfície inexistente neste repo (web) — nunca por improbabilidade |
-| 6 | SSRF | N/A | superfície inexistente neste repo (backend/mcp) — nunca por improbabilidade |
-| 7 | Auth quebrada/credential stuffing | aplicável | controles da baseline + evidência em CI (ver acima) |
+| 4 | Injection | aplicável | SQL DuckDB estático sobre DataFrame registrado, sem interpolação de entrada (`src/pix_fraude_dados/build.py`); caminhos só internos; teste: `tests/test_build.py` |
+| 5 | XSS | aplicável | relatório HTML gerado com `html.escape(quote=True)`, links só https e CSP `default-src 'none'` (`src/pix_fraude_dados/report.py`, `report/index.html`); teste: `tests/test_report.py` |
+| 6 | SSRF | aplicável | cliente HTTP só para host fixo do BCB, redirect restrito ao mesmo host, teto 5 MB e timeout (`src/pix_fraude_dados/bcb.py`); teste: `tests/test_bcb.py` (host fora da allowlist rejeita) |
+| 7 | Auth quebrada/credential stuffing | N/A | superfície inexistente neste repo (sem login/auth/backend) — nunca por improbabilidade |
 | 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 9 | Segredo vazado | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 10 | Crypto fraca/JWT | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 11 | Desserialização/upload/path traversal | N/A | superfície inexistente neste repo (backend/desktop/mcp) — nunca por improbabilidade |
+| 10 | Crypto fraca/JWT | N/A | superfície inexistente neste repo (sem login/auth/backend) — nunca por improbabilidade |
+| 11 | Desserialização/upload/path traversal | aplicável | JSON da API tratado como não confiável: teto de tamanho, constantes JSON inválidas recusadas e validação fail-closed campo a campo (`bcb.py`, `validate.py`); teste: `tests/test_validate.py`, fuzz |
 | 12 | XXE/zip-slip | N/A | superfície inexistente neste repo (backend/desktop) — nunca por improbabilidade |
 | 13 | Rate limit/custo/DoS | N/A | superfície inexistente neste repo (backend/ia/mcp) — nunca por improbabilidade |
 | 14 | Prompt injection | N/A | superfície inexistente neste repo (ia/mcp) — nunca por improbabilidade |

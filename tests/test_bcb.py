@@ -61,3 +61,13 @@ def test_url_fora_do_host_permitido_rejeita():
 
     with pytest.raises(bcb.ErroBCB, match="host permitido"):
         bcb._buscar_json("https://exemplo.com/dados.json")
+
+
+def test_ano_mes_final_derivado_da_data():
+    """Regressão A69 (auditoria 14/12): teto derivado, nunca fixo/futuro."""
+    import datetime
+
+    assert bcb.ano_mes_final(datetime.date(2026, 12, 14)) == 202610
+    assert bcb.ano_mes_final(datetime.date(2027, 1, 10)) == 202611
+    assert bcb.ano_mes_final(datetime.date(2027, 3, 1)) == 202701
+    assert bcb.ano_mes_final(datetime.date(2022, 2, 1)) == bcb.ANO_MES_INICIAL

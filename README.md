@@ -50,6 +50,18 @@ open report/index.html   # ou abra o arquivo no navegador
 
 O relatório é HTML + CSS puro — sem JavaScript, sem recurso externo, abre offline.
 
+### Interface demonstrável (por que não há site publicado)
+
+A interface deste projeto é o `report/index.html` gerado (mais o notebook
+re-executável). Ele **não** é publicado via GitHub Pages de propósito: os
+números só valem junto da proveniência da coleta (`data/raw/manifest.json`,
+hashes e data), e uma página solta envelheceria em silêncio a cada revisão
+mensal do BCB — quem abre o repositório roda o pipeline acima (ou só abre o
+`report/index.html` já gerado e commitado) e vê exatamente o dado coletado,
+com a janela declarada no topo do relatório. A janela de coleta não é fixa
+no código: o teto é derivado da data com a defasagem de publicação do BCB
+(`ano_mes_final()` em `src/pix_fraude_dados/bcb.py`).
+
 ### Notebook
 
 `notebooks/analise-pix-fraude.ipynb` executa a mesma análise, célula a célula.
@@ -151,3 +163,6 @@ funcionalidade do projeto depende de patch posterior ao 3.12.3.
 ## Licença
 
 MIT — ver `LICENSE`.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

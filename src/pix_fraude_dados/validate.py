@@ -67,7 +67,9 @@ CAMPOS_VALORES = (
 )
 
 ANO_MES_MINIMO = 202001
-ANO_MES_MAXIMO = 202612
+# Teto derivado do ano corrente (não envelhece virando o ano):
+# nenhum AnoMes futuro além de dezembro do ano atual é aceito.
+ANO_MES_MAXIMO = datetime.date.today().year * 100 + 12
 
 # Tolerância da checagem aceitas + rejeitadas == contestados (unidades).
 # O BCB revisa a série mensalmente; divergências de poucas unidades em

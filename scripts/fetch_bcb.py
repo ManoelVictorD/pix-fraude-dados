@@ -41,7 +41,7 @@ def _sha256(caminho: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Baixa dados do BCB (Olinda).")
     parser.add_argument("--inicio", type=int, default=bcb.ANO_MES_INICIAL)
-    parser.add_argument("--fim", type=int, default=bcb.ANO_MES_FINAL)
+    parser.add_argument("--fim", type=int, default=bcb.ano_mes_final())
     args = parser.parse_args()
 
     DIR_RAW.mkdir(parents=True, exist_ok=True)
