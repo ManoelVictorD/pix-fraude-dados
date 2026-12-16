@@ -38,3 +38,13 @@ def test_performance_resumo():
     for _ in range(1000):
         resumir_periodo(linhas)
     assert time.perf_counter() - t0 < 2
+
+
+def test_relatorio_escapa_html():
+    from pix_fraude_dados.report import _esc
+
+    payload = '<img src=x onerror="alert(1)">'
+    escapado = _esc(payload)
+    assert "<img" not in escapado
+    assert "&lt;img" in escapado
+    assert "&quot;" in escapado
