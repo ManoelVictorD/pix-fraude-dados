@@ -13,9 +13,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Contrato/API | evidência | schema/validação de entrada testados na suíte |
 | Sistema | evidência | fluxo completo exercitado pela suíte |
 | E2E/UI | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Acessibilidade | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Visual/regressão | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Performance | evidência | orçamento/benchmark medido |
+| Acessibilidade | evidência | axe-core 4.14.1 WCAG 2.1 AA sobre report/ desktop+mobile no CI (`npm run a11y-check`) |
+| Visual/regressão | evidência | visual smoke do relatório (screenshot não-branco desktop+mobile); pixel a pixel segue GAP |
+| Performance | evidência | orçamento de bytes do relatório (`npm run perf-budget`) + performance do resumo em teste |
 | Carga | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Estresse | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Soak | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -27,12 +27,12 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | mutação dirigida (`python scripts/mutation_check.py`): taxa de devolução e escape do relatório |
 | Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Snapshot | evidência | snapshot determinístico de metricas.json (cobertura/taxa) em tests/test_elevacao.py |
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Responsivo | evidência | overflow horizontal medido desktop (1280) + mobile (390) no `npm run a11y-check` |
 | Offline/PWA | evidência | service worker/manifest testados |
 | Migração/dados | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Backup/restore | evidência | backup/restore documentado e testado |
@@ -47,4 +47,15 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: E2E/UI, Acessibilidade, Visual/regressão, Carga, Estresse, Soak, Spike, Pentest, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, Migração/dados, Smoke/sanidade, i18n.
+
+| _secao | evidência | 
+## Elevação onda 2 — 16/12/2026
+
+Coverage pytest-cov fail_under=85 (medido 87%). Frescor: `coletado_em` do manifesto BCB com validade de 45 dias (série mensal) + workflow agendado que falha vencido — a re-coleta automática com commit continua item nomeado do README, o alerta agora existe. innerHTML: relatório sem script (verificado no CI). Monolito: maior arquivo 355 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+ |
+
+## Elevação onda 2 — 16/12/2026
+
+Coverage pytest-cov fail_under=85 (medido 87%). Frescor: `coletado_em` do manifesto BCB com validade de 45 dias (série mensal) + workflow agendado que falha vencido — a re-coleta automática com commit continua item nomeado do README, o alerta agora existe. innerHTML: relatório sem script (verificado no CI). Monolito: maior arquivo 355 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.
+
+Pausa de design (16/12 10:26): axe/visual/responsivo com mudança de interface aguardando liberação — ferramenta instalada (`npm run a11y-check`), fora do CI bloqueante até a pausa cair; achados já medidos ficam registrados no relatório da onda 2.

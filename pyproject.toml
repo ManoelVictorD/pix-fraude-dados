@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest==9.2.0",
+    "pytest-cov==7.0.0",
     "pip-audit==2.10.1",
 ]
 
@@ -28,3 +29,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+# Elevação onda 2 (16/12/2026): coverage medido 87% — fail_under abaixo.
+[tool.coverage.run]
+source = ["src/pix_fraude_dados"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

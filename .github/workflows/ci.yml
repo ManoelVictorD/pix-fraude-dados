@@ -37,7 +37,18 @@ jobs:
         run: |
           pip install --require-hashes -r requirements-dev.txt
       - name: Testes (pytest)
-        run: python -m pytest -q
+        run: python -m pytest -q --cov=src/pix_fraude_dados --cov-report=term
+      - name: Elevação — mutação dirigida
+        run: python scripts/mutation_check.py
+      - name: Setup Node.js 24.24.0 (checks de UI)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Elevação — performance (axe/visual aguardando pausa de design 10:26)
+        run: |
+          npm ci --no-audit --no-fund
+          npm run perf-budget
       - name: Reprodutibilidade — reconstruir dataset e métricas
         run: |
           python scripts/build_dataset.py

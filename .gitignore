@@ -12,3 +12,8 @@ data/processed/pix_fraude.duckdb
 
 # Sistema
 .DS_Store
+
+# Checks de UI (elevação onda 2)
+node_modules/
+coverage/
+.coverage
