@@ -21,6 +21,8 @@ dev = [
     "pytest==9.2.0",
     "pytest-cov==7.0.0",
     "pip-audit==2.10.1",
+    "ruff==0.17.7",
+    "mypy==1.19.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -37,3 +39,23 @@ source = ["src/pix_fraude_dados"]
 [tool.coverage.report]
 fail_under = 85
 show_missing = true
+
+[tool.mypy]
+# Type-check real no CI (A107, fechamento 17/12/2026).
+python_version = "3.12"
+warn_return_any = true
+warn_unused_ignores = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Template HTML do relatorio: quebrar as linhas mudaria o HTML gerado
+# (whitespace verbatim conferido em teste); E501 nao se aplica ao template.
+"src/pix_fraude_dados/report.py" = ["E501"]

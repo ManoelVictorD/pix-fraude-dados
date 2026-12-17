@@ -125,3 +125,15 @@ def test_auditoria_especializada_1712_sem_style_inline_e_data_ptbr(metricas_e_co
     barras = grafico_barras(["2022", "2023"], [1.0, 7.8], "Título")
     # Rótulo do máximo (7,8) abaixo do título (y=20): margem de topo maior.
     assert 'y="50.0"' in barras or "y=\"50" in barras
+
+
+def test_estados_vazio_e_erro_explicitos(tmp_path):
+    """Estados de UI (A95/F75): empty/erro — métricas vazias são erro
+    explícito (loading não se aplica: relatório é estático gerado)."""
+    with pytest.raises(ValueError, match="Erro: métricas vazias"):
+        gerar_relatorio({}, {}, tmp_path / "index.html", "2026-12-17")
+    with pytest.raises(ValueError, match="Erro: métricas vazias"):
+        gerar_relatorio(
+            {"por_ano": [], "serie_mensal": []}, {}, tmp_path / "index.html", "2026-12-17"
+        )
+    assert not (tmp_path / "index.html").exists()

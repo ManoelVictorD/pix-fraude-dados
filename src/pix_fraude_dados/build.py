@@ -60,7 +60,7 @@ COLUNAS_SILVER = [
 def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
     """Converte linhas validadas para o DataFrame Silver (tipado)."""
     registros = []
-    for linha in sorted(linhas, key=lambda l: l["AnoMes"]):
+    for linha in sorted(linhas, key=lambda linha: linha["AnoMes"]):
         valor_aceito = float(linha["ValorPixcontestadosaceitos"])
         devolvido = float(
             linha["ValorPixdevolvidosintegralmente"]

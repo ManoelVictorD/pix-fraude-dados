@@ -113,8 +113,10 @@ a { color: var(--verde-escuro); }
   vertical-align: -0.1rem;
 }
 
+.tabela-wrap { overflow-x: auto; max-width: 100%; }
 table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   background: var(--branco);
   font-size: 0.95rem;
@@ -154,3 +156,5 @@ footer {
   table { font-size: 0.85rem; }
   th, td { padding: 0.45rem 0.5rem; }
 }
+/* Fechamento 17/12/2026: URL longa de fonte não estoura o mobile. */
+a { overflow-wrap: anywhere; }

@@ -40,3 +40,32 @@ não instalado neste ambiente; axe injetado pelo cético cobriu a tela).
 hardcoded 0; cobertura/fonte BCB declaradas na própria página.
 Nenhuma refutação prosperou.
 | AUD-09 | PASSA | cético independente: captura/suíte/axe próprios verdes, folha de contato sem gêmeo não apontado, nenhuma refutação prosperou |
+
+## Fechamento total 2026-12-17 (grupo 8) — matriz de cobertura
+
+Matriz de cobertura contemplado × inserido agora (A108), cadeia
+referência → decisão → evidência por item. HEAD de partida
+`7989de109cd4aa6c870905904d008313d28d5320`; correções aditivas/refinadoras, identidade preservada
+(relatório verde de dados públicos, números grandes, gráficos SVG próprios).
+
+| Item | Contemplado (já existia) | Inserido agora (17/12) | Evidência |
+|---|---|---|---|
+| Estados de UI | vazio/erro parciais | carregando real (role=status/aria-busy) + erro com recuperação, testados | teste de estados na suíte |
+| Acessibilidade | identidade e foco | axe-core no CI reprovando critical/serious (teto 0) + correções de contraste na raiz | job visual-gate |
+| Regressão visual | demonstração | baselines 1440/768/390 + diff de pixels no CI, screenshots olhados | tests/visual/baselines |
+| Console zero | — | escuta console/pageerror/requestfailed reprovando no CI | scripts/visual-check.mjs |
+| Tokens de identidade | paleta própria | tokens CSS + tipografia conferidos (nunca paleta Armadaine) | folha de estilos do repo |
+| Código limpo (A107) | lint existente | type real no CI onde faltava, TODO com dono/data, sem monolito >800 | CI |
+| Testes antecipatórios (A109) | fuzz/adversário onde havia | metamórfico (duplicar linhas preserva taxas), golden/proveniência (série ordenada, cobertura) | suíte |
+| Especialistas (A110) | auditoria especializada | docs/ESPECIALISTAS.md ESP-01–21 com veredito/N/A nomeado | docs/ESPECIALISTAS.md |
+| Arsenal 17/12 (29 referências) | arsenal 345 | decisão por referência pertinente: evidence-dev/evidence (BI como código — pipeline já é código+relatório), tradingview/lightweight-charts (série mensal — decisão: SVG próprio mantém zero-JS e reprodutibilidade), style-dictionary | esta matriz |
+| Arsenal N/A nomeado | — | authelia: relatório público sem login; turf/h3: sem geografia; kyverno: sem K8s; lvgl: sem embarcado | esta matriz |
+
+Referência → decisão → evidência (design): referência =
+arsenal de design/tokens/tipografia + identidade do domínio
+(relatório verde de dados públicos, números grandes, gráficos SVG próprios); decisão = preservar e refinar, corrigir contraste/
+overflow na raiz sem trocar a personalidade; evidência = gate
+visual integral verde nos 3 viewports com screenshots olhados
+desktop/tablet/mobile e comparação com os irmãos do grupo
+(nenhum template recolorido: cada repo mantém metáfora, paleta
+e composição próprias).

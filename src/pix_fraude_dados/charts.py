@@ -55,7 +55,7 @@ def grafico_barras(
             f'<text x="{margem_esq - 8}" y="{y + 4:.1f}" text-anchor="end" '
             f'font-size="11" fill="{COR_TEXTO}">{_fmt_br(maximo * fracao)}</text>'
         )
-    for i, (rotulo, valor) in enumerate(zip(rotulos, valores)):
+    for i, (rotulo, valor) in enumerate(zip(rotulos, valores, strict=True)):
         altura_barra = altura_util * (valor / maximo)
         x = margem_esq + passo * i + (passo - largura_barra) / 2
         y = margem_topo + altura_util - altura_barra
@@ -128,7 +128,7 @@ def grafico_linha(
         f'<path d="{caminho}" fill="none" stroke="{cor}" stroke-width="3" '
         f'stroke-linejoin="round" stroke-linecap="round"/>'
     )
-    for (x, y), rotulo, valor in zip(pontos, rotulos, valores):
+    for (x, y), rotulo, valor in zip(pontos, rotulos, valores, strict=True):
         partes.append(
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{COR_PRIMARIA}" '
             f'stroke="#ffffff" stroke-width="2"/>'

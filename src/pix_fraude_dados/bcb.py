@@ -20,6 +20,7 @@ import json
 import time
 import urllib.error
 import urllib.request
+from typing import cast
 
 BASE_URL = "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata"
 HOST_PERMITIDO = "olinda.bcb.gov.br"
@@ -156,13 +157,13 @@ def buscar_fraudes_por_database(database: int) -> list[dict]:
     url = (
         f"{BASE_URL}/EstatisticasFraudesPix(Database='{database}')"
     )
-    return _buscar_json(url)["value"]
+    return cast("list[dict]", _buscar_json(url)["value"])
 
 
 def buscar_usuarios_dict() -> list[dict]:
     """Série completa de usuários cadastrados no DICT (sem parâmetro)."""
     url = f"{BASE_URL}/PixUsuariosCadastradosDICT"
-    return _buscar_json(url)["value"]
+    return cast("list[dict]", _buscar_json(url)["value"])
 
 
 def coletar_fraudes(
@@ -185,7 +186,7 @@ def coletar_fraudes(
     databases = meses_entre(inicio, fim)
     with ThreadPoolExecutor(max_workers=max(1, paralelismo)) as executor:
         resultados = list(executor.map(buscar, databases))
-    for database, linhas in zip(databases, resultados):
+    for database, linhas in zip(databases, resultados, strict=True):
         for linha in linhas:
             ano_mes = linha.get("AnoMes")
             if not isinstance(ano_mes, int):

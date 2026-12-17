@@ -17,7 +17,6 @@ Segurança do documento:
 from __future__ import annotations
 
 import html
-import json
 from pathlib import Path
 
 from .charts import (
@@ -97,7 +96,16 @@ def gerar_relatorio(
     caminho_saida: Path,
     gerado_em: str,
 ) -> Path:
-    """Gera report/index.html a partir de metricas.json + contexto."""
+    """Gera report/index.html a partir de metricas.json + contexto.
+
+    Estados (A95): dados vazios ou incompletos são erro explícito — o
+    relatório nunca é gerado pela metade nem com tabela vazia silenciosa.
+    """
+    if not metricas.get("por_ano") or not metricas.get("serie_mensal"):
+        raise ValueError(
+            "Erro: métricas vazias (sem por_ano/serie_mensal) — "
+            "reconstrua o dataset antes de gerar o relatório."
+        )
     total = metricas["total"]
     por_ano = metricas["por_ano"]
     janela = metricas["janela_2022_2026_04"]
@@ -251,12 +259,14 @@ Gerado em {_esc(fmt_data_iso(str(gerado_em)))} a partir de <code>data/raw/</code
 menos de um quinto do que foi roubado.</p>
 <div class="grafico">{grafico_valor_ano}</div>
 <div class="grafico">{grafico_taxa_ano}</div>
+<div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela de dados (role para ver todas as colunas)">
 <table>
 <thead><tr><th>Ano</th><th>Fraude confirmada</th><th>Devolvido (MED)</th><th>Taxa de devolução</th><th>Fraudes confirmadas</th><th>Contestações aceitas</th><th>Ticket médio</th></tr></thead>
 <tbody>
 {tabela_anual}
 </tbody>
 </table>
+</div>
 <p class="nota">Valores em reais correntes (sem correção pela inflação). “Fraude confirmada” =
 contestações aceitas pelos bancos no MED. “Taxa de devolução” = valor devolvido ÷ valor aceito.</p>
 </section>
@@ -285,12 +295,14 @@ não vira devolução.</p>
 
 <section>
 <h2>Os últimos 12 meses, mês a mês</h2>
+<div class="tabela-wrap" tabindex="0" role="region" aria-label="Tabela de dados (role para ver todas as colunas)">
 <table>
 <thead><tr><th>Mês</th><th>Fraude confirmada</th><th>Devolvido</th><th>Taxa de devolução</th><th>Fraudes</th><th>Fraudes por 100 mil Pix</th></tr></thead>
 <tbody>
 {tabela_mensal}
 </tbody>
 </table>
+</div>
 <p class="nota">“Fraudes por 100 mil Pix” é o indicador normalizado publicado pelo próprio BCB
 (contestações aceitas a cada 100 mil pagamentos): ele controla o crescimento do Pix e
 mostra se a fraude cresce mais rápido que o meio de pagamento.</p>

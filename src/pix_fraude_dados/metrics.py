@@ -49,8 +49,8 @@ def resumir_periodo(linhas: list[dict]) -> dict:
     ticket_medio = _divisao_segura(valor_aceito, aceitos)
     return {
         "meses": len(linhas),
-        "ano_mes_inicial": min(l["AnoMes"] for l in linhas),
-        "ano_mes_final": max(l["AnoMes"] for l in linhas),
+        "ano_mes_inicial": min(linha["AnoMes"] for linha in linhas),
+        "ano_mes_final": max(linha["AnoMes"] for linha in linhas),
         "valor_aceito": valor_aceito,
         "valor_devolvido_integral": devolvido_integral,
         "valor_devolvido_parcial": devolvido_parcial,
@@ -77,7 +77,7 @@ def resumir_periodo(linhas: list[dict]) -> dict:
 def agregar_por_ano(linhas: list[dict]) -> list[dict]:
     """Um resumo por ano, ordenado, com o ano anexado a cada resumo."""
     por_ano: dict[int, list[dict]] = defaultdict(list)
-    for linha in sorted(linhas, key=lambda l: l["AnoMes"]):
+    for linha in sorted(linhas, key=lambda item: item["AnoMes"]):
         por_ano[linha["AnoMes"] // 100].append(linha)
     resultado = []
     for ano in sorted(por_ano):
@@ -90,7 +90,7 @@ def agregar_por_ano(linhas: list[dict]) -> list[dict]:
 def serie_mensal(linhas: list[dict]) -> list[dict]:
     """Série mensal enxuta para gráficos e tabelas do relatório."""
     serie = []
-    for linha in sorted(linhas, key=lambda l: l["AnoMes"]):
+    for linha in sorted(linhas, key=lambda item: item["AnoMes"]):
         valor_aceito = float(linha["ValorPixcontestadosaceitos"])
         devolvido = float(
             linha["ValorPixdevolvidosintegralmente"]
@@ -143,7 +143,7 @@ def bloqueios_cautelares(linhas: list[dict]) -> dict:
 
 def verificar_cobertura(linhas: list[dict]) -> dict:
     """Checagem de cobertura da série: meses presentes e meses faltantes."""
-    meses = sorted(l["AnoMes"] for l in linhas)
+    meses = sorted(linha["AnoMes"] for linha in linhas)
     if not meses:
         return {"meses_presentes": 0, "meses_faltantes": [], "completa": False}
     faltantes: list[int] = []
@@ -167,12 +167,12 @@ def verificar_cobertura(linhas: list[dict]) -> dict:
 
 def calcular_metricas(linhas: list[dict]) -> dict:
     """Monta o documento completo de métricas do relatório."""
-    linhas = sorted(linhas, key=lambda l: l["AnoMes"])
+    linhas = sorted(linhas, key=lambda item: item["AnoMes"])
     cobertura = verificar_cobertura(linhas)
     total = resumir_periodo(linhas)
     por_ano = agregar_por_ano(linhas)
     # Janela citada pela imprensa (O Povo+, jul/2026): jan/2022–abr/2026.
-    janela = [l for l in linhas if 202201 <= l["AnoMes"] <= 202604]
+    janela = [linha for linha in linhas if 202201 <= linha["AnoMes"] <= 202604]
     janela_resumo = resumir_periodo(janela) if janela else None
     return {
         "cobertura": cobertura,
