@@ -95,14 +95,10 @@ def _buscar_json(url: str) -> dict:
     ultimo_erro: Exception | None = None
     for tentativa in range(1, TENTATIVAS_MAXIMAS + 1):
         try:
-            requisicao = urllib.request.Request(
-                url, headers={"Accept": "application/json"}
-            )
+            requisicao = urllib.request.Request(url, headers={"Accept": "application/json"})
             opener = urllib.request.build_opener(_RedirectRestrito())
             with opener.open(requisicao, timeout=TIMEOUT_SEGUNDOS) as resposta:
-                if not resposta.geturl().startswith(
-                    "https://" + HOST_PERMITIDO + "/"
-                ):
+                if not resposta.geturl().startswith("https://" + HOST_PERMITIDO + "/"):
                     raise ErroBCB(f"URL final fora do host permitido: {resposta.geturl()}")
                 if resposta.status != 200:
                     raise ErroBCB(f"HTTP {resposta.status} em {url}")
@@ -112,12 +108,11 @@ def _buscar_json(url: str) -> dict:
                         f"resposta maior que o teto de "
                         f"{TAMANHO_MAXIMO_RESPOSTA_BYTES} bytes em {url}"
                     )
+
                 def _constante_invalida(nome: str):
                     raise ErroBCB(f"constante JSON inválida no payload: {nome}")
 
-                dados = json.loads(
-                    corpo.decode("utf-8"), parse_constant=_constante_invalida
-                )
+                dados = json.loads(corpo.decode("utf-8"), parse_constant=_constante_invalida)
                 if (
                     not isinstance(dados, dict)
                     or "value" not in dados
@@ -136,9 +131,7 @@ def _buscar_json(url: str) -> dict:
             ultimo_erro = exc
             if tentativa < TENTATIVAS_MAXIMAS:
                 time.sleep(2**tentativa)
-    raise ErroBCB(
-        f"falha após {TENTATIVAS_MAXIMAS} tentativas em {url}: {ultimo_erro}"
-    )
+    raise ErroBCB(f"falha após {TENTATIVAS_MAXIMAS} tentativas em {url}: {ultimo_erro}")
 
 
 def buscar_fraudes_por_database(database: int) -> list[dict]:
@@ -154,9 +147,7 @@ def buscar_fraudes_por_database(database: int) -> list[dict]:
         or not 202001 <= database <= (datetime.date.today().year + 1) * 100 + 12
     ):
         raise ValueError(f"Database inválida: {database!r}")
-    url = (
-        f"{BASE_URL}/EstatisticasFraudesPix(Database='{database}')"
-    )
+    url = f"{BASE_URL}/EstatisticasFraudesPix(Database='{database}')"
     return cast("list[dict]", _buscar_json(url)["value"])
 
 
@@ -190,9 +181,7 @@ def coletar_fraudes(
         for linha in linhas:
             ano_mes = linha.get("AnoMes")
             if not isinstance(ano_mes, int):
-                raise ErroBCB(
-                    f"linha sem AnoMes inteiro na data-base {database}: {linha!r}"
-                )
+                raise ErroBCB(f"linha sem AnoMes inteiro na data-base {database}: {linha!r}")
             if ano_mes in por_mes and por_mes[ano_mes] != linha:
                 raise ErroBCB(
                     f"divergência do BCB para AnoMes {ano_mes} entre "

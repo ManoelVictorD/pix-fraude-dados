@@ -24,10 +24,7 @@ def test_build_gera_gold_e_csvs(linhas_validas, tmp_path):
 
     con = duckdb.connect(str(tmp_path / "teste.duckdb"))
     try:
-        tabelas = {
-            r[0]
-            for r in con.execute("SHOW TABLES").fetchall()
-        }
+        tabelas = {r[0] for r in con.execute("SHOW TABLES").fetchall()}
         assert {"bronze_fraudes_pix", "silver_fraudes_pix", "gold_fraudes_por_ano"} <= tabelas
         ouro = con.execute(
             "SELECT valor_aceito FROM gold_fraudes_por_ano WHERE ano = 2023"

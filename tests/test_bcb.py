@@ -51,9 +51,10 @@ def test_amostra_real_valida(amostra_resposta_bcb):
         validar_linha_fraude(linha, contexto="fixture")
     linha = amostra_resposta_bcb["value"][0]
     assert linha["AnoMes"] == 202609
-    assert linha["Qtdecontestacoesaceitas"] + linha[
-        "Qtdecontestacoesrejeitadas"
-    ] == linha["QtdePixcontestados"]
+    assert (
+        linha["Qtdecontestacoesaceitas"] + linha["Qtdecontestacoesrejeitadas"]
+        == linha["QtdePixcontestados"]
+    )
 
 
 def test_url_fora_do_host_permitido_rejeita():

@@ -115,9 +115,7 @@ def gerar_relatorio(
 
     anos = [str(item["ano"]) for item in por_ano]
     valores_ano = [item["valor_aceito"] / 1e9 for item in por_ano]
-    taxas_ano = [
-        (item["taxa_devolucao"] or 0.0) * 100 for item in por_ano
-    ]
+    taxas_ano = [(item["taxa_devolucao"] or 0.0) * 100 for item in por_ano]
 
     grafico_valor_ano = grafico_barras(
         anos, valores_ano, "Fraude confirmada no Pix por ano (valor aceito)"
@@ -145,9 +143,7 @@ def gerar_relatorio(
             COR_SECUNDARIA,
         ),
     ]
-    grafico_motivos = grafico_rosca(
-        nao_dev, "Por que o dinheiro não voltou"
-    )
+    grafico_motivos = grafico_rosca(nao_dev, "Por que o dinheiro não voltou")
 
     # Tabela anual.
     linhas_tabela = []
@@ -203,13 +199,13 @@ def gerar_relatorio(
             )
             fontes = f"<p>Cobertura: </p><ul>{links}</ul>"
         blocos_contexto.append(
-            "<article class=\"estudo\">"
+            '<article class="estudo">'
             f"<h3>{_esc(estudo['titulo'])}</h3>"
-            f"<p class=\"fonte\">{_esc(estudo['autores'])} — "
+            f'<p class="fonte">{_esc(estudo["autores"])} — '
             f"divulgado em {_esc(fmt_data_iso(estudo['divulgacao']))}"
             + (f" ({_esc(estudo['edicao'])})" if estudo.get("edicao") else "")
             + "</p>"
-            f"<p class=\"metodo\">{_esc(estudo['metodo'])}</p>"
+            f'<p class="metodo">{_esc(estudo["metodo"])}</p>'
             f"<ul>{itens}</ul>{fontes}</article>"
         )
     contexto_html = "\n".join(blocos_contexto)
@@ -224,32 +220,33 @@ def gerar_relatorio(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil ({fmt_ano_mes(cobertura['ano_mes_inicial'])}–{fmt_ano_mes(cobertura['ano_mes_final'])}).">
+<meta name="description" content="Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil ({fmt_ano_mes(cobertura["ano_mes_inicial"])}–{fmt_ano_mes(cobertura["ano_mes_final"])}).">
 <title>Fraudes no Pix — quanto some, quanto volta | pix-fraude-dados</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topo">
 <p class="selo">Análise de dados · dados públicos do BCB · reproduzível</p>
 <h1>Fraudes no Pix: quanto some,<br>quanto volta — e por que tão pouco volta</h1>
-<p class="subtitulo">De {fmt_ano_mes(cobertura['ano_mes_inicial'])} a {fmt_ano_mes(cobertura['ano_mes_final'])} o Banco Central
-registrou <strong>{fmt_bilhoes(total['valor_aceito'])} em fraudes confirmadas</strong> no Pix.
-Só <strong>{fmt_percentual(total['taxa_devolucao'])}</strong> desse valor voltou às vítimas pelo
+<p class="subtitulo">De {fmt_ano_mes(cobertura["ano_mes_inicial"])} a {fmt_ano_mes(cobertura["ano_mes_final"])} o Banco Central
+registrou <strong>{fmt_bilhoes(total["valor_aceito"])} em fraudes confirmadas</strong> no Pix.
+Só <strong>{fmt_percentual(total["taxa_devolucao"])}</strong> desse valor voltou às vítimas pelo
 Mecanismo Especial de Devolução (MED). Esta página mostra os números, mês a mês,
 a partir do dado aberto do BCB — e nada além dele.</p>
 <p class="meta">Fonte dos números desta página: Banco Central do Brasil, Estatísticas de Fraudes no Pix (MED),
-API de Dados Abertos (Olinda). Cobertura: {cobertura['meses_presentes']} meses, sem lacunas.
+API de Dados Abertos (Olinda). Cobertura: {cobertura["meses_presentes"]} meses, sem lacunas.
 Gerado em {_esc(fmt_data_iso(str(gerado_em)))} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
 </header>
 
 <main>
 <section class="kpis" aria-label="Números principais">
-<div class="kpi"><span class="valor">{fmt_bilhoes(total['valor_aceito'])}</span><span class="rotulo">fraudes confirmadas no período</span></div>
-<div class="kpi"><span class="valor">{fmt_percentual(total['taxa_devolucao'])}</span><span class="rotulo">do valor voltou às vítimas</span></div>
-<div class="kpi"><span class="valor">{fmt_bilhoes(total['valor_devolvido_total'])}</span><span class="rotulo">devolvido via MED</span></div>
-<div class="kpi"><span class="valor">{fmt_numero(total['qtde_aceitos'])}</span><span class="rotulo">fraudes confirmadas (contestações aceitas)</span></div>
-<div class="kpi"><span class="valor">{fmt_moeda(total['ticket_medio_aceito'] or 0)}</span><span class="rotulo">ticket médio por fraude confirmada</span></div>
-<div class="kpi"><span class="valor">{fmt_percentual(total['taxa_aceitacao'])}</span><span class="rotulo">das contestações foram aceitas</span></div>
+<div class="kpi"><span class="valor">{fmt_bilhoes(total["valor_aceito"])}</span><span class="rotulo">fraudes confirmadas no período</span></div>
+<div class="kpi"><span class="valor">{fmt_percentual(total["taxa_devolucao"])}</span><span class="rotulo">do valor voltou às vítimas</span></div>
+<div class="kpi"><span class="valor">{fmt_bilhoes(total["valor_devolvido_total"])}</span><span class="rotulo">devolvido via MED</span></div>
+<div class="kpi"><span class="valor">{fmt_numero(total["qtde_aceitos"])}</span><span class="rotulo">fraudes confirmadas (contestações aceitas)</span></div>
+<div class="kpi"><span class="valor">{fmt_moeda(total["ticket_medio_aceito"] or 0)}</span><span class="rotulo">ticket médio por fraude confirmada</span></div>
+<div class="kpi"><span class="valor">{fmt_percentual(total["taxa_aceitacao"])}</span><span class="rotulo">das contestações foram aceitas</span></div>
 </section>
 
 <section>
@@ -276,7 +273,7 @@ contestações aceitas pelos bancos no MED. “Taxa de devolução” = valor de
 <p>Do valor que não voltou, a maior parte esbarrou em saldo insuficiente na conta que
 recebeu o golpe — o dinheiro já tinha saído quando o bloqueio chegou. Conta encerrada
 e motivos diversos completam o quadro. O residual (valores ainda em disputa no fechamento
-do mês) foi de {fmt_bilhoes(total['valor_residual_nao_devolvido'])} no período.</p>
+do mês) foi de {fmt_bilhoes(total["valor_residual_nao_devolvido"])} no período.</p>
 <div class="rosca">{grafico_motivos}</div>
 <p>Em outras palavras: a corrida é contra o relógio. Cada minuto entre o Pix e a contestação
 é dinheiro que some da conta do golpista — e o MED 2.0 (obrigatório desde 02/02/2026,
@@ -286,9 +283,9 @@ Resolução BCB nº 493/2025) existe justamente para seguir o dinheiro além da 
 <section>
 <h2>O bloqueio cautelar: muito dinheiro parado, pouco devolvido</h2>
 <p>Antes mesmo da contestação ser julgada, os bancos podem bloquear o valor por cautela.
-No período, foram bloqueados cautelarmente <strong>{fmt_numero(bloqueios['qtde_total_bloqueado'])}</strong>
-Pix, somando <strong>{fmt_bilhoes(bloqueios['valor_total_bloqueado'])}</strong>. Desse total,
-<strong>{fmt_percentual(bloqueios['fatia_devolvida_valor'])}</strong> do valor foi devolvido às vítimas
+No período, foram bloqueados cautelarmente <strong>{fmt_numero(bloqueios["qtde_total_bloqueado"])}</strong>
+Pix, somando <strong>{fmt_bilhoes(bloqueios["valor_total_bloqueado"])}</strong>. Desse total,
+<strong>{fmt_percentual(bloqueios["fatia_devolvida_valor"])}</strong> do valor foi devolvido às vítimas
 e o restante foi liberado ao recebedor — ou seja, a maior parte dos bloqueios cautelares
 não vira devolução.</p>
 </section>
@@ -312,8 +309,8 @@ mostra se a fraude cresce mais rápido que o meio de pagamento.</p>
 <h2>Verificação: o que a imprensa compilou bate com o dado aberto?</h2>
 <p>Em julho de 2026 o jornal O Povo+ compilou os dados do BCB e publicou: R$ 24,52 bilhões
 em fraudes entre jan/2022 e abr/2026, com 8,9% devolvidos. Recalculando a mesma janela
-direto do dado aberto, este projeto encontra <strong>{fmt_bilhoes(janela['valor_aceito'])}</strong>
-e <strong>{fmt_percentual(janela['taxa_devolucao'])}</strong> de devolução — diferença de
+direto do dado aberto, este projeto encontra <strong>{fmt_bilhoes(janela["valor_aceito"])}</strong>
+e <strong>{fmt_percentual(janela["taxa_devolucao"])}</strong> de devolução — diferença de
 {fmt_bilhoes(abs(diferenca_valor))} no valor ({fmt_percentual(abs(diferenca_taxa), 2)} p.p. na taxa),
 compatível com arredondamento e com a revisão mensal que o BCB faz da série. A compilação
 está confirmada pelo dado aberto, e qualquer pessoa pode refazê-la com o notebook do repositório.</p>
@@ -345,7 +342,7 @@ O notebook <code>notebooks/analise-pix-fraude.ipynb</code> executa a mesma anál
 <li><strong>Isto não é o total de fraudes no Brasil.</strong> O dataset do BCB conta contestações
 registradas no MED e aceitas pelos bancos. Golpe não contestado, contestação rejeitada e
 fraude fora do Pix não aparecem aqui.</li>
-<li><strong>A taxa de aceitação é baixa</strong> ({fmt_percentual(total['taxa_aceitacao'])} das contestações
+<li><strong>A taxa de aceitação é baixa</strong> ({fmt_percentual(total["taxa_aceitacao"])} das contestações
 foram aceitas): o número de fraudes confirmadas depende do julgamento de cada banco.</li>
 <li><strong>A série é revisada.</strong> O BCB republica os meses com correções; re-coletar pode
 mudar centavos nos meses antigos. O manifesto em <code>data/raw/manifest.json</code> registra

@@ -26,9 +26,7 @@ def metricas_e_contexto(linhas_validas):
                 "autores": "Autor Teste",
                 "divulgacao": "2026-01-01",
                 "metodo": "Método de teste.",
-                "valores": [
-                    {"descricao": "Valor de teste", "valor": "R$ 1,00"}
-                ],
+                "valores": [{"descricao": "Valor de teste", "valor": "R$ 1,00"}],
             }
         ]
     }
@@ -37,9 +35,7 @@ def metricas_e_contexto(linhas_validas):
 
 def test_relatorio_sem_script_e_sem_http(metricas_e_contexto, tmp_path):
     metricas, contexto = metricas_e_contexto
-    saida = gerar_relatorio(
-        metricas, contexto, tmp_path / "index.html", gerado_em="2026-12-09"
-    )
+    saida = gerar_relatorio(metricas, contexto, tmp_path / "index.html", gerado_em="2026-12-09")
     texto = saida.read_text(encoding="utf-8")
     assert "<script" not in texto.lower()
     assert "http://" not in texto
@@ -52,9 +48,7 @@ def test_relatorio_sem_script_e_sem_http(metricas_e_contexto, tmp_path):
 
 def test_relatorio_contem_numeros_das_metricas(metricas_e_contexto, tmp_path):
     metricas, contexto = metricas_e_contexto
-    saida = gerar_relatorio(
-        metricas, contexto, tmp_path / "index.html", gerado_em="2026-12-09"
-    )
+    saida = gerar_relatorio(metricas, contexto, tmp_path / "index.html", gerado_em="2026-12-09")
     texto = saida.read_text(encoding="utf-8")
     # Total: R$ 1,80 mi -> formatado como "R$ 0,00 bi" (bilhões) no KPI.
     assert "R$ 0,00 bi" in texto
@@ -124,7 +118,7 @@ def test_auditoria_especializada_1712_sem_style_inline_e_data_ptbr(metricas_e_co
     assert fmt_data_iso("agosto/2026") == "agosto/2026"
     barras = grafico_barras(["2022", "2023"], [1.0, 7.8], "Título")
     # Rótulo do máximo (7,8) abaixo do título (y=20): margem de topo maior.
-    assert 'y="50.0"' in barras or "y=\"50" in barras
+    assert 'y="50.0"' in barras or 'y="50' in barras
 
 
 def test_estados_vazio_e_erro_explicitos(tmp_path):

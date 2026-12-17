@@ -13,27 +13,21 @@ RAIZ = Path(__file__).resolve().parent.parent
 
 
 def test_frescor_coleta_bcb():
-    manifesto = json.loads(
-        (RAIZ / "data/raw/manifest.json").read_text(encoding="utf-8")
-    )
+    manifesto = json.loads((RAIZ / "data/raw/manifest.json").read_text(encoding="utf-8"))
     coletado = datetime.fromisoformat(manifesto["coletado_em"]).date()
     idade = (date.today() - coletado).days
     assert 0 <= idade <= 45, "coleta vencida: re-coletar do BCB"
 
 
 def test_snapshot_metricas():
-    metricas = json.loads(
-        (RAIZ / "data/processed/metricas.json").read_text(encoding="utf-8")
-    )
+    metricas = json.loads((RAIZ / "data/processed/metricas.json").read_text(encoding="utf-8"))
     assert metricas["cobertura"]["meses_presentes"] == 58
     assert metricas["cobertura"]["ano_mes_final"] == 202610
     assert round(metricas["total"]["taxa_devolucao"], 4) == 0.0944
 
 
 def test_performance_resumo():
-    linhas = json.loads(
-        (RAIZ / "data/raw/bcb_fraudes_pix.json").read_text(encoding="utf-8")
-    )
+    linhas = json.loads((RAIZ / "data/raw/bcb_fraudes_pix.json").read_text(encoding="utf-8"))
     t0 = time.perf_counter()
     for _ in range(1000):
         resumir_periodo(linhas)

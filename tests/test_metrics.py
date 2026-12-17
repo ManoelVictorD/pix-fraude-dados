@@ -52,9 +52,7 @@ def test_bloqueios_cautelares(linhas_validas):
     resultado = bloqueios_cautelares(linhas_validas)
     assert resultado["qtde_total_bloqueado"] == 11_000
     assert resultado["valor_total_bloqueado"] == pytest.approx(18_200_000.00)
-    assert resultado["fatia_devolvida_valor"] == pytest.approx(
-        200_000 / 18_200_000
-    )
+    assert resultado["fatia_devolvida_valor"] == pytest.approx(200_000 / 18_200_000)
 
 
 def test_cobertura_completa(linhas_validas):

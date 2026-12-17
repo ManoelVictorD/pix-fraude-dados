@@ -82,11 +82,7 @@ class DadoInvalidoError(ValueError):
 
 
 def _eh_numero(valor: object) -> bool:
-    return (
-        isinstance(valor, (int, float))
-        and not isinstance(valor, bool)
-        and math.isfinite(valor)
-    )
+    return isinstance(valor, (int, float)) and not isinstance(valor, bool) and math.isfinite(valor)
 
 
 def validar_linha_fraude(linha: dict, contexto: str = "") -> dict:
@@ -111,9 +107,7 @@ def validar_linha_fraude(linha: dict, contexto: str = "") -> dict:
         if valor is None:
             raise DadoInvalidoError(f"{prefixo}campo nulo: {campo}")
         if not _eh_numero(valor):
-            raise DadoInvalidoError(
-                f"{prefixo}campo não numérico: {campo}={valor!r}"
-            )
+            raise DadoInvalidoError(f"{prefixo}campo não numérico: {campo}={valor!r}")
 
     ano_mes = linha["AnoMes"]
     if not isinstance(ano_mes, int) or isinstance(ano_mes, bool):
@@ -126,23 +120,17 @@ def validar_linha_fraude(linha: dict, contexto: str = "") -> dict:
     for campo in CAMPOS_INTEIROS:
         valor = linha[campo]
         if isinstance(valor, float) and not valor.is_integer():
-            raise DadoInvalidoError(
-                f"{prefixo}contagem não inteira: {campo}={valor!r}"
-            )
+            raise DadoInvalidoError(f"{prefixo}contagem não inteira: {campo}={valor!r}")
         if valor < 0:
             raise DadoInvalidoError(f"{prefixo}valor negativo: {campo}={valor!r}")
 
     for campo in CAMPOS_VALORES:
         if linha[campo] < 0:
-            raise DadoInvalidoError(
-                f"{prefixo}valor negativo: {campo}={linha[campo]!r}"
-            )
+            raise DadoInvalidoError(f"{prefixo}valor negativo: {campo}={linha[campo]!r}")
 
     percentual = linha["PercentualdeDevolucao"]
     if not 0 <= percentual <= 100:
-        raise DadoInvalidoError(
-            f"{prefixo}PercentualdeDevolucao fora de [0,100]: {percentual!r}"
-        )
+        raise DadoInvalidoError(f"{prefixo}PercentualdeDevolucao fora de [0,100]: {percentual!r}")
 
     # Consistência interna publicada pelo BCB. O dado real tem revisões
     # mensais e pode trazer divergência de poucas unidades (ex.: 202602:
@@ -159,10 +147,7 @@ def validar_linha_fraude(linha: dict, contexto: str = "") -> dict:
             f"!= contestados ({contestados}) em AnoMes {ano_mes}"
         )
 
-    devolvido = (
-        linha["ValorPixdevolvidosintegralmente"]
-        + linha["ValorPixdevolvidosparcialmente"]
-    )
+    devolvido = linha["ValorPixdevolvidosintegralmente"] + linha["ValorPixdevolvidosparcialmente"]
     if devolvido > linha["ValorPixcontestadosaceitos"] + 0.01:
         raise DadoInvalidoError(
             f"{prefixo}devolvido (R$ {devolvido:,.2f}) maior que o valor "
@@ -224,14 +209,10 @@ def validar_linha_dict(linha: dict, contexto: str = "") -> dict:
         linha["qtdUsuariosPessoaFisica"] + linha["qtdUsuariosPessoaJuridica"]
         != linha["qtdUsuariosCadastradosDICTTotal"]
     ):
-        raise DadoInvalidoError(
-            f"{prefixo}PF + PJ != total em {data}"
-        )
+        raise DadoInvalidoError(f"{prefixo}PF + PJ != total em {data}")
     return {
         "DataGraficosPix": data,
         "qtdUsuariosPessoaFisica": int(linha["qtdUsuariosPessoaFisica"]),
         "qtdUsuariosPessoaJuridica": int(linha["qtdUsuariosPessoaJuridica"]),
-        "qtdUsuariosCadastradosDICTTotal": int(
-            linha["qtdUsuariosCadastradosDICTTotal"]
-        ),
+        "qtdUsuariosCadastradosDICTTotal": int(linha["qtdUsuariosCadastradosDICTTotal"]),
     }

@@ -63,8 +63,7 @@ def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
     for linha in sorted(linhas, key=lambda linha: linha["AnoMes"]):
         valor_aceito = float(linha["ValorPixcontestadosaceitos"])
         devolvido = float(
-            linha["ValorPixdevolvidosintegralmente"]
-            + linha["ValorPixdevolvidosparcialmente"]
+            linha["ValorPixdevolvidosintegralmente"] + linha["ValorPixdevolvidosparcialmente"]
         )
         registros.append(
             {
@@ -74,31 +73,17 @@ def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
                 "qtde_contestados": int(linha["QtdePixcontestados"]),
                 "qtde_aceitas": int(linha["Qtdecontestacoesaceitas"]),
                 "qtde_rejeitadas": int(linha["Qtdecontestacoesrejeitadas"]),
-                "aceitas_por_100mil": float(
-                    linha["Qtdecontestacoesaceitasacada100mil"]
-                ),
-                "usuarios_marcacao_fraude": int(
-                    linha["QtdeUsuarioscommarcacoesdefraude"]
-                ),
-                "chaves_marcacao_fraude": int(
-                    linha["QtdeChavesPixcommarcacoesdefraude"]
-                ),
+                "aceitas_por_100mil": float(linha["Qtdecontestacoesaceitasacada100mil"]),
+                "usuarios_marcacao_fraude": int(linha["QtdeUsuarioscommarcacoesdefraude"]),
+                "chaves_marcacao_fraude": int(linha["QtdeChavesPixcommarcacoesdefraude"]),
                 "valor_aceito": valor_aceito,
                 "qtde_devolvido_integral": int(
                     linha["QuantidadedevolvidaintegralmentepormeiodoMED"]
                 ),
-                "valor_devolvido_integral": float(
-                    linha["ValorPixdevolvidosintegralmente"]
-                ),
-                "qtde_devolvido_parcial": int(
-                    linha["QuantidadedevolvidaparcialmentepormeiodoMED"]
-                ),
-                "valor_devolvido_parcial": float(
-                    linha["ValorPixdevolvidosparcialmente"]
-                ),
-                "valor_residual_nao_devolvido": float(
-                    linha["ValorPixresidualnaodevolvido"]
-                ),
+                "valor_devolvido_integral": float(linha["ValorPixdevolvidosintegralmente"]),
+                "qtde_devolvido_parcial": int(linha["QuantidadedevolvidaparcialmentepormeiodoMED"]),
+                "valor_devolvido_parcial": float(linha["ValorPixdevolvidosparcialmente"]),
+                "valor_residual_nao_devolvido": float(linha["ValorPixresidualnaodevolvido"]),
                 "qtde_nao_devolvido_saldo_insuficiente": int(
                     linha["Quantidadedenaodevolvidossaldoinsuficiente"]
                 ),
@@ -117,12 +102,8 @@ def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
                 "valor_nao_devolvido_motivos_diversos": float(
                     linha["ValorPixnaodevolvidosmotivosdiversos"]
                 ),
-                "percentual_devolucao_bcb": float(
-                    linha["PercentualdeDevolucao"]
-                ),
-                "qtde_bloqueados_liberados": int(
-                    linha["QtdePixbloqueadoscautelarmenteeliberados"]
-                ),
+                "percentual_devolucao_bcb": float(linha["PercentualdeDevolucao"]),
+                "qtde_bloqueados_liberados": int(linha["QtdePixbloqueadoscautelarmenteeliberados"]),
                 "valor_bloqueados_liberados": float(
                     linha["ValorPixbloqueadoscautelarmenteeliberados"]
                 ),
@@ -133,12 +114,9 @@ def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
                     linha["ValorPixbloqueadoscautelarmenteedevolvidos"]
                 ),
                 "valor_devolvido_total": devolvido,
-                "taxa_devolucao": (
-                    devolvido / valor_aceito if valor_aceito else None
-                ),
+                "taxa_devolucao": (devolvido / valor_aceito if valor_aceito else None),
                 "taxa_aceitacao": (
-                    int(linha["Qtdecontestacoesaceitas"])
-                    / int(linha["QtdePixcontestados"])
+                    int(linha["Qtdecontestacoesaceitas"]) / int(linha["QtdePixcontestados"])
                     if linha["QtdePixcontestados"]
                     else None
                 ),
@@ -149,11 +127,14 @@ def linhas_para_silver(linhas: list[dict]) -> pl.DataFrame:
                 ),
             }
         )
-    df = pl.DataFrame(registros, schema_overrides={
-        "ano_mes": pl.Int64,
-        "ano": pl.Int64,
-        "mes": pl.Int64,
-    })
+    df = pl.DataFrame(
+        registros,
+        schema_overrides={
+            "ano_mes": pl.Int64,
+            "ano": pl.Int64,
+            "mes": pl.Int64,
+        },
+    )
     return df.select(COLUNAS_SILVER)
 
 
@@ -221,9 +202,7 @@ def construir(
     silver.write_csv(diretorio_saida / "fraudes_mensal.csv")
     gold_ano = pl.DataFrame(agregar_por_ano(linhas))
     gold_ano.write_csv(diretorio_saida / "fraudes_por_ano.csv")
-    pl.DataFrame(serie_mensal(linhas)).write_csv(
-        diretorio_saida / "serie_mensal.csv"
-    )
+    pl.DataFrame(serie_mensal(linhas)).write_csv(diretorio_saida / "serie_mensal.csv")
     (diretorio_saida / "metricas.json").write_text(
         json.dumps(metricas, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

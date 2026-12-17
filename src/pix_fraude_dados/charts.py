@@ -39,8 +39,7 @@ def grafico_barras(
     largura_barra = largura_util / len(valores) * 0.62
     passo = largura_util / len(valores)
     partes = [
-        f'<svg viewBox="0 0 {largura} {altura}" role="img" '
-        f'aria-label="{titulo}">',
+        f'<svg viewBox="0 0 {largura} {altura}" role="img" aria-label="{titulo}">',
         f'<text x="{largura // 2}" y="20" text-anchor="middle" '
         f'font-size="15" font-weight="700" fill="{COR_TEXTO}">{titulo}</text>',
     ]
@@ -106,8 +105,7 @@ def grafico_linha(
         return x, y
 
     partes = [
-        f'<svg viewBox="0 0 {largura} {altura}" role="img" '
-        f'aria-label="{titulo}">',
+        f'<svg viewBox="0 0 {largura} {altura}" role="img" aria-label="{titulo}">',
         f'<text x="{largura // 2}" y="20" text-anchor="middle" '
         f'font-size="15" font-weight="700" fill="{COR_TEXTO}">{titulo}</text>',
     ]
@@ -160,8 +158,7 @@ def grafico_rosca(
     raio, centro = 110, tamanho // 2
     circunferencia = 2 * 3.141592653589793 * raio
     partes = [
-        f'<svg viewBox="0 0 {tamanho} {tamanho}" role="img" '
-        f'aria-label="{titulo}">',
+        f'<svg viewBox="0 0 {tamanho} {tamanho}" role="img" aria-label="{titulo}">',
         f'<text x="{centro}" y="20" text-anchor="middle" font-size="15" '
         f'font-weight="700" fill="{COR_TEXTO}">{titulo}</text>',
     ]
@@ -173,7 +170,7 @@ def grafico_rosca(
             f'<circle cx="{centro}" cy="{centro + 8}" r="{raio}" fill="none" '
             f'stroke="{cor}" stroke-width="42" '
             f'stroke-dasharray="{comprimento:.1f} '
-            f"{circunferencia - comprimento:.1f}\" "
+            f'{circunferencia - comprimento:.1f}" '
             f'stroke-dashoffset="{-deslocamento:.1f}"/>'
         )
         deslocamento += comprimento
@@ -187,9 +184,12 @@ def grafico_rosca(
     )
     partes.append("</svg>")
     # Sem style inline: a CSP do relatório é style-src 'self' (auditoria 17/12).
-    classes_cor = {COR_ALERTA: "ponto-alerta", COR_PRIMARIA: "ponto-primaria",
-                   COR_SECUNDARIA: "ponto-secundaria"}
-    legenda = ["<ul class=\"legenda\">"]
+    classes_cor = {
+        COR_ALERTA: "ponto-alerta",
+        COR_PRIMARIA: "ponto-primaria",
+        COR_SECUNDARIA: "ponto-secundaria",
+    }
+    legenda = ['<ul class="legenda">']
     for rotulo, valor, cor in segmentos:
         percentual = 100 * valor / total
         legenda.append(

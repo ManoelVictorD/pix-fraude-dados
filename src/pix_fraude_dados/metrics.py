@@ -93,8 +93,7 @@ def serie_mensal(linhas: list[dict]) -> list[dict]:
     for linha in sorted(linhas, key=lambda item: item["AnoMes"]):
         valor_aceito = float(linha["ValorPixcontestadosaceitos"])
         devolvido = float(
-            linha["ValorPixdevolvidosintegralmente"]
-            + linha["ValorPixdevolvidosparcialmente"]
+            linha["ValorPixdevolvidosintegralmente"] + linha["ValorPixdevolvidosparcialmente"]
         )
         serie.append(
             {
@@ -110,12 +109,8 @@ def serie_mensal(linhas: list[dict]) -> list[dict]:
                     linha["Qtdecontestacoesaceitas"],
                     linha["QtdePixcontestados"],
                 ),
-                "aceitos_por_100mil": float(
-                    linha["Qtdecontestacoesaceitasacada100mil"]
-                ),
-                "ticket_medio": _divisao_segura(
-                    valor_aceito, linha["Qtdecontestacoesaceitas"]
-                ),
+                "aceitos_por_100mil": float(linha["Qtdecontestacoesaceitasacada100mil"]),
+                "ticket_medio": _divisao_segura(valor_aceito, linha["Qtdecontestacoesaceitas"]),
             }
         )
     return serie
