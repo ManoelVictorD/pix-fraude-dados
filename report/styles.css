@@ -101,6 +101,9 @@ a { color: var(--verde-escuro); }
 
 .legenda { list-style: none; padding: 0; margin: 0; }
 .legenda li { margin: 0.5rem 0; }
+.legenda .ponto-alerta { background: #B45309; }
+.legenda .ponto-primaria { background: #064E3B; }
+.legenda .ponto-secundaria { background: #34D399; }
 .legenda .ponto {
   display: inline-block;
   width: 0.9rem;

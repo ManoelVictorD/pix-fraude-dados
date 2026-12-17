@@ -78,6 +78,15 @@ def fmt_ano_mes(ano_mes: int) -> str:
     return f"{MESES_PT[ano_mes % 100 - 1]}/{ano_mes // 100}"
 
 
+def fmt_data_iso(texto: str) -> str:
+    """2026-12-09 -> 09/12/2026 (pt-BR); texto livre passa como está."""
+    partes = str(texto).split("-")
+    if len(partes) == 3 and len(partes[0]) == 4 and all(x.isdigit() for x in partes):
+        ano, mes, dia = partes
+        return f"{dia}/{mes}/{ano}"
+    return str(texto)
+
+
 def _esc(texto: str) -> str:
     return html.escape(texto, quote=True)
 
@@ -189,7 +198,7 @@ def gerar_relatorio(
             "<article class=\"estudo\">"
             f"<h3>{_esc(estudo['titulo'])}</h3>"
             f"<p class=\"fonte\">{_esc(estudo['autores'])} — "
-            f"divulgado em {_esc(estudo['divulgacao'])}"
+            f"divulgado em {_esc(fmt_data_iso(estudo['divulgacao']))}"
             + (f" ({_esc(estudo['edicao'])})" if estudo.get("edicao") else "")
             + "</p>"
             f"<p class=\"metodo\">{_esc(estudo['metodo'])}</p>"
@@ -222,7 +231,7 @@ Mecanismo Especial de Devolução (MED). Esta página mostra os números, mês a
 a partir do dado aberto do BCB — e nada além dele.</p>
 <p class="meta">Fonte dos números desta página: Banco Central do Brasil, Estatísticas de Fraudes no Pix (MED),
 API de Dados Abertos (Olinda). Cobertura: {cobertura['meses_presentes']} meses, sem lacunas.
-Gerado em {_esc(str(gerado_em))} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
+Gerado em {_esc(fmt_data_iso(str(gerado_em)))} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
 </header>
 
 <main>

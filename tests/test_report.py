@@ -107,3 +107,21 @@ def test_metricas_json_coerente_com_csv():
     assert mensal["valor_aceito"].sum() == pytest.approx(
         metricas["total"]["valor_aceito"], rel=1e-9
     )
+
+
+def test_auditoria_especializada_1712_sem_style_inline_e_data_ptbr(metricas_e_contexto, tmp_path):
+    """Regressão 17/12/2026: style inline da legenda violava a CSP
+    style-src 'self' (erro de console), o rótulo do valor máximo colidia
+    com o título do gráfico e as datas saíam em ISO."""
+    from pix_fraude_dados.report import fmt_data_iso
+
+    metricas, contexto = metricas_e_contexto
+    saida = gerar_relatorio(metricas, contexto, tmp_path / "index.html", "2026-12-09")
+    texto = saida.read_text(encoding="utf-8")
+    assert 'style="background' not in texto
+    assert "09/12/2026" in texto
+    assert fmt_data_iso("2026-12-04") == "04/12/2026"
+    assert fmt_data_iso("agosto/2026") == "agosto/2026"
+    barras = grafico_barras(["2022", "2023"], [1.0, 7.8], "Título")
+    # Rótulo do máximo (7,8) abaixo do título (y=20): margem de topo maior.
+    assert 'y="50.0"' in barras or "y=\"50" in barras

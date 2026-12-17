@@ -33,7 +33,7 @@ def grafico_barras(
         raise ValueError("rótulos e valores inconsistentes")
     maximo = max(valores) or 1.0
     margem_esq, margem_dir = 56, 16
-    margem_topo, margem_base = 34, 44
+    margem_topo, margem_base = 56, 44  # título x rótulo do máximo (auditoria 17/12)
     largura_util = largura - margem_esq - margem_dir
     altura_util = altura - margem_topo - margem_base
     largura_barra = largura_util / len(valores) * 0.62
@@ -96,7 +96,7 @@ def grafico_linha(
     maximo = max(valores) or 1.0
     amplitude = (maximo - minimo) or 1.0
     margem_esq, margem_dir = 56, 16
-    margem_topo, margem_base = 34, 44
+    margem_topo, margem_base = 56, 44  # título x rótulo do máximo (auditoria 17/12)
     largura_util = largura - margem_esq - margem_dir
     altura_util = altura - margem_topo - margem_base
 
@@ -186,11 +186,14 @@ def grafico_rosca(
         f'font-size="11" fill="{COR_TEXTO}">do valor não devolvido</text>'
     )
     partes.append("</svg>")
+    # Sem style inline: a CSP do relatório é style-src 'self' (auditoria 17/12).
+    classes_cor = {COR_ALERTA: "ponto-alerta", COR_PRIMARIA: "ponto-primaria",
+                   COR_SECUNDARIA: "ponto-secundaria"}
     legenda = ["<ul class=\"legenda\">"]
     for rotulo, valor, cor in segmentos:
         percentual = 100 * valor / total
         legenda.append(
-            f'<li><span class="ponto" style="background:{cor}"></span>'
+            f'<li><span class="ponto {classes_cor.get(cor, "ponto-primaria")}"></span>'
             f"{rotulo}: <strong>{_fmt_br(percentual)}%</strong> "
             f"(R$ {_fmt_br(valor / 1e9, 2)} bi)</li>"
         )
