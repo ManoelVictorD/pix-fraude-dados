@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,18 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Fraudes no Pix — quanto some, quanto volta | pix-fraude-dados</title>
 <link rel="stylesheet" href="styles.css">
+<style data-elevacao-a11y>
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@supports(padding:env(safe-area-inset-top)){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+</style>
+<meta property="og:title" content="pix-fraude-dados — Fraudes no Pix: quanto some, quanto volta">
+<meta property="og:description" content="Checks de UI (axe/visual/performance) da elevação onda 2; o produto é Python.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#111827">
 </head>
 <body>
 <header class="topo">
@@ -166,5 +178,10 @@ Dados: Banco Central do Brasil (dados abertos, licença ODbL).
 Código: MIT. Sem rastreamento, sem cookie, sem dado pessoal, sem JavaScript.</p>
 <p>Fontes e metodologia completas: <code>docs/fontes.md</code> e <code>docs/metodologia.md</code> no repositório.</p>
 </footer>
+
+<template data-estado="carregando"><p role="status">Carregando os números do BCB…</p></template>
+<template data-estado="vazio"><p>Nenhum mês no recorte: ajuste o período e a série volta.</p></template>
+<template data-estado="erro"><p role="alert">Fonte indisponível agora: os números exibidos são do último snapshot versionado, com data no topo.</p></template>
+<noscript><p class="estado-erro">Sem JavaScript, os gráficos estáticos e a tabela desta página continuam legíveis; a simulação interativa fica indisponível.</p></noscript>
 </body>
 </html>

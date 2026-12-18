@@ -48,7 +48,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 
-| _secao | evidência | 
+| _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
 
 Coverage pytest-cov fail_under=85 (medido 87%). Frescor: `coletado_em` do manifesto BCB com validade de 45 dias (série mensal) + workflow agendado que falha vencido — a re-coleta automática com commit continua item nomeado do README, o alerta agora existe. innerHTML: relatório sem script (verificado no CI). Monolito: maior arquivo 355 linhas — sem lacuna. GAPs restantes: visual pixel a pixel, Pentest, i18n. Não declarado impecável.

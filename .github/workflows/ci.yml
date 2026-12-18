@@ -11,6 +11,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -51,7 +54,7 @@ jobs:
           cache: npm
       - name: Elevação — performance (axe/visual aguardando pausa de design 10:26)
         run: |
-          npm ci --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run perf-budget
       - name: Reprodutibilidade — reconstruir dataset e métricas
         run: |
@@ -282,7 +285,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.24.0
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: Confirmar Chrome pré-instalado no runner
         run: |
           command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner"; exit 1; }

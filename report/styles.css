@@ -158,3 +158,7 @@ footer {
 }
 /* Fechamento 17/12/2026: URL longa de fonte não estoura o mobile. */
 a { overflow-wrap: anywhere; }
+
+/* Estados de UI (ESP-03): vazio/erro/carregando com proxima acao. */
+.estado-erro { border: 2px solid #b45309; border-radius: 8px; padding: 1rem; }
+[data-estado] p { max-width: 65ch; }
