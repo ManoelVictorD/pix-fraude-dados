@@ -42,3 +42,14 @@ def test_relatorio_escapa_html():
     assert "<img" not in escapado
     assert "&lt;img" in escapado
     assert "&quot;" in escapado
+
+
+def test_regressao_race_sistema_arquivos_a11y_check():
+    """CodeQL js/file-system-race (19/12/2026): leitura pelo descritor."""
+    script = (RAIZ / "scripts/a11y-check.mjs").read_text(encoding="utf-8")
+    import re
+
+    assert not re.search(r"\bstatSync\b", script)
+    assert "O_NOFOLLOW" in script
+    assert "readFileSync(fd)" in script
+    assert "dir + sep" in script
