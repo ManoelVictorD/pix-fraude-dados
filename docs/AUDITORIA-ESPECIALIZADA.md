@@ -77,3 +77,9 @@ HEAD base: `66fae0136d3f79c7eb0b6c02651b3e2103cb3be1` (main, conferido local e r
 | Auditor | Erro encontrado | Correção | Evidência |
 |---|---|---|---|
 | AUD-05 | Console com erro no report servido localmente nos 3 tamanhos: a CSP do próprio report (`default-src 'none'` sem `img-src`) bloqueava o `favicon.svg` da mesma origem | `img-src 'self'` adicionado à CSP no gerador `src/pix_fraude_dados/report.py` e no `report/index.html` publicado, sem afrouxar o restante da política (`default-src 'none'`, `base-uri 'none'`, `form-action 'none'` mantidos); regressão nomeada em `tests/test_report.py` | Captura local depois da correção nos 3 tamanhos: console zero erros, overflow horizontal zero, axe sem critical nem serious (resta landmark-unique moderate, fora do achado). Suíte do repo: 46 de 46 testes verdes |
+
+## Onda G6 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript, python (security-extended, build-mode none, category por linguagem). Race de caminho em scripts/format-check.mjs e scripts/lint-real.mjs corrigida com Dirent (withFileTypes) + leitura por fd com O_NOFOLLOW/fstatSync, executados localmente.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
