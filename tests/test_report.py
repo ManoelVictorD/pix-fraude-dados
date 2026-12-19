@@ -131,3 +131,14 @@ def test_estados_vazio_e_erro_explicitos(tmp_path):
             {"por_ano": [], "serie_mensal": []}, {}, tmp_path / "index.html", "2026-12-17"
         )
     assert not (tmp_path / "index.html").exists()
+
+
+def test_regressao_aud05_2026_12_19_csp_permite_favicon_da_mesma_origem(metricas_e_contexto, tmp_path):
+    """Erro real: default-src 'none' sem img-src bloqueava o favicon.svg
+    e sujava o console. A correção libera só imagem da mesma origem."""
+    metricas, contexto = metricas_e_contexto
+    saida = gerar_relatorio(metricas, contexto, tmp_path / "index.html", gerado_em="2026-12-19")
+    texto = saida.read_text(encoding="utf-8")
+    assert "img-src 'self'" in texto
+    assert "default-src 'none'" in texto
+    assert 'href="favicon.svg"' in texto

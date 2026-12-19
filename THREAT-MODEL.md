@@ -24,7 +24,7 @@
 | Dado do BCB corrompido/adulterado em trânsito | Só HTTPS, host fixo; validação fail-closed de cada linha (tipos, faixas, consistência interna); divergência entre janelas aborta a coleta; hashes SHA-256 no manifesto | Aplicado |
 | Dado do BCB revisado silenciosamente | Manifesto com data da coleta + hashes; o CI re-executa o pipeline sobre o dado commitado e compara o `metricas.json` | Aplicado |
 | Número inventado ou sem fonte | Todo número do relatório vem de `metricas.json` (BCB) ou de `contexto_estudos.json` (citado); teste `test_report.py` verifica que o relatório contém os números das métricas; `docs/fontes.md` lista cada fonte | Aplicado |
-| XSS / injeção no relatório | Relatório estático sem JavaScript e sem recurso externo; CSP via meta (`default-src 'none'; style-src 'self'`); todo texto de estudo passa por `html.escape` | Aplicado |
+| XSS / injeção no relatório | Relatório estático sem JavaScript e sem recurso externo; CSP via meta (`default-src 'none'; style-src 'self'; img-src 'self'` só para o favicon da mesma origem); todo texto de estudo passa por `html.escape` | Aplicado |
 | Framing do relatório (clickjacking) | O relatório não tem interação nem dado sensível; não há header (host estático) nem frame-buster — o risco residual é a exibição do documento público dentro de outro site, sem impacto (conteúdo público, sem ações). Registrado aqui como decisão, não como exceção a item obrigatório: a baseline exige a compensação onde há proteção dependente de header; aqui não há proteção dependente de header a compensar. | Decisão registrada |
 | Console do navegador com mensagens (A39) | Sem JavaScript e sem recurso externo: nada para executar, nada para falhar. Verificado por leitura do HTML gerado (sem `<script>`, sem `http://`, sem `frame-ancestors` na meta) e coberto por teste automatizado | Aplicado (N/A por construção — ver abaixo) |
 
@@ -127,7 +127,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 2 | Misconfiguration/headers/CSP | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 3 | Supply chain/pacote malicioso | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 4 | Injection | aplicável | SQL DuckDB estático sobre DataFrame registrado, sem interpolação de entrada (`src/pix_fraude_dados/build.py`); caminhos só internos; teste: `tests/test_build.py` |
-| 5 | XSS | aplicável | relatório HTML gerado com `html.escape(quote=True)`, links só https e CSP `default-src 'none'` (`src/pix_fraude_dados/report.py`, `report/index.html`); teste: `tests/test_report.py` |
+| 5 | XSS | aplicável | relatório HTML gerado com `html.escape(quote=True)`, links só https e CSP `default-src 'none'` com `img-src 'self'` só para o favicon (`src/pix_fraude_dados/report.py`, `report/index.html`); teste: `tests/test_report.py` |
 | 6 | SSRF | aplicável | cliente HTTP só para host fixo do BCB, redirect restrito ao mesmo host, teto 5 MB e timeout (`src/pix_fraude_dados/bcb.py`); teste: `tests/test_bcb.py` (host fora da allowlist rejeita) |
 | 7 | Auth quebrada/credential stuffing | N/A | superfície inexistente neste repo (sem login/auth/backend) — nunca por improbabilidade |
 | 8 | Phishing/deepfake IA (humano) | aplicável | controles da baseline + evidência em CI (ver acima) |

@@ -7,7 +7,8 @@ fica silencioso por construção (regra 24 / A39 — nada para executar,
 nada para falhar).
 
 Segurança do documento:
-- CSP via <meta> restritiva (default-src 'none'; style-src 'self');
+- CSP via <meta> restritiva (default-src 'none'; style-src 'self';
+  img-src 'self' só para o favicon.svg da mesma origem);
   sem `frame-ancestors` na meta (diretiva válida só por header — A39);
 - sem <script>, sem recurso externo, sem dado pessoal;
 - todo número exibido vem de ``metricas.json`` (BCB) ou de
@@ -219,7 +220,7 @@ def gerar_relatorio(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil ({fmt_ano_mes(cobertura["ano_mes_inicial"])}–{fmt_ano_mes(cobertura["ano_mes_final"])}).">
 <title>Fraudes no Pix — quanto some, quanto volta | pix-fraude-dados</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">

@@ -69,3 +69,11 @@ visual integral verde nos 3 viewports com screenshots olhados
 desktop/tablet/mobile e comparação com os irmãos do grupo
 (nenhum template recolorido: cada repo mantém metáfora, paleta
 e composição próprias).
+
+## Auditoria especializada 2026-12-19 (frente de correção)
+
+HEAD base: `66fae0136d3f79c7eb0b6c02651b3e2103cb3be1` (main, conferido local e remoto antes do push).
+
+| Auditor | Erro encontrado | Correção | Evidência |
+|---|---|---|---|
+| AUD-05 | Console com erro no report servido localmente nos 3 tamanhos: a CSP do próprio report (`default-src 'none'` sem `img-src`) bloqueava o `favicon.svg` da mesma origem | `img-src 'self'` adicionado à CSP no gerador `src/pix_fraude_dados/report.py` e no `report/index.html` publicado, sem afrouxar o restante da política (`default-src 'none'`, `base-uri 'none'`, `form-action 'none'` mantidos); regressão nomeada em `tests/test_report.py` | Captura local depois da correção nos 3 tamanhos: console zero erros, overflow horizontal zero, axe sem critical nem serious (resta landmark-unique moderate, fora do achado). Suíte do repo: 46 de 46 testes verdes |
