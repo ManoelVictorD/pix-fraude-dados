@@ -52,4 +52,5 @@ def test_regressao_race_sistema_arquivos_a11y_check():
     assert not re.search(r"\bstatSync\b", script)
     assert "O_NOFOLLOW" in script
     assert "readFileSync(fd)" in script
-    assert "dir + sep" in script
+    assert "baseDir + sep" in script
+    assert "resolve(alvo)" in script
