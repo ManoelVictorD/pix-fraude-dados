@@ -11,6 +11,10 @@
 > HTML com os números, mês a mês — e um notebook que qualquer pessoa pode
 > re-executar para chegar aos mesmos números.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baselines/desktop-1440.png)
+
 ## O resultado em 1 minuto
 
 | Pergunta | Resposta (BCB, jan/2022–out/2026) |
