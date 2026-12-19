@@ -133,7 +133,9 @@ def test_estados_vazio_e_erro_explicitos(tmp_path):
     assert not (tmp_path / "index.html").exists()
 
 
-def test_regressao_aud05_2026_12_19_csp_permite_favicon_da_mesma_origem(metricas_e_contexto, tmp_path):
+def test_regressao_aud05_2026_12_19_csp_permite_favicon_da_mesma_origem(
+    metricas_e_contexto, tmp_path
+):
     """Erro real: default-src 'none' sem img-src bloqueava o favicon.svg
     e sujava o console. A correção libera só imagem da mesma origem."""
     metricas, contexto = metricas_e_contexto
