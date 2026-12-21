@@ -22,7 +22,7 @@ dev = [
     "pytest-cov==7.0.0",
     "pip-audit==2.10.1",
     "ruff==0.17.7",
-    "mypy==1.19.0",
+    "mypy==2.4.1",
 ]
 
 [tool.setuptools.packages.find]
