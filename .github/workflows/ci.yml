@@ -52,6 +52,9 @@ jobs:
         with:
           node-version: '24.24.0'
           cache: npm
+
+      - name: Lint de design (A160, tokens)
+        run: npm run design-lint
       - name: Elevação — performance (axe/visual aguardando pausa de design 10:26)
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
