@@ -47,6 +47,8 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
+
 
 | _secao | evidência |
 ## Elevação onda 2 — 16/12/2026
@@ -67,3 +69,7 @@ Linhas GAP fechadas nesta passada: 11 (9 com teste novo executando no CI, 1 com 
 ## Conferência ESP-14 visual, 2026-12-22
 
 Conferência no remoto nesta data: o job `visual-gate` existe em `.github/workflows/ci.yml`, executa `node scripts/visual-check.mjs` e compara screenshot com baseline PNG versionada (`tests/visual/baselines/desktop-1440.png`, `tests/visual/baselines/tablet-768.png` e `tests/visual/baselines/mobile-390.png`), com teto de diff de 2% e reprovação acima do teto. O check "Gate visual integral (axe, console zero, regressão 3 viewports)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
+
+## Resolução ESP-14 QA — 2026-12-23 (resolução integral, frente H)
+
+Linhas GAP fechadas nesta passada: 2 (2 com teste novo executando no CI em tests/test_resolucao_23_12.py, 0 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Camadas provadas de novo nesta data: Pentest e i18n. As menções a lacuna nas seções datadas anteriores são registro histórico superado pela resolução ESP-14 de 21/12/2026 e por esta prova de 23/12/2026; as linhas da tabela acima são o estado vigente. Nenhuma linha virou evidência sem teste executando ou artefato/job citado. Na mesma passada, forced-colors real (ESP-16) entrou na folha de acessibilidade ligada pela página, com cores de sistema, borda, padrão de linha, peso e foco visível nos seletores reais de estado, e o RUNBOOK de operação (ESP-20) foi criado em docs/RUNBOOK.md a partir do README, dos workflows, de docs/SLO.md e de docs/ROLLBACK.md.
