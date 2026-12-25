@@ -69,7 +69,7 @@ def fmt_numero(valor: float | int) -> str:
 
 def fmt_percentual(fracao: float | None, casas: int = 1) -> str:
     if fracao is None:
-        return "—"
+        return "-"
     texto = f"{fracao * 100:,.{casas}f}"
     return texto.replace(",", "X").replace(".", ",").replace("X", ".") + "%"
 
@@ -104,7 +104,7 @@ def gerar_relatorio(
     """
     if not metricas.get("por_ano") or not metricas.get("serie_mensal"):
         raise ValueError(
-            "Erro: métricas vazias (sem por_ano/serie_mensal) — "
+            "Erro: métricas vazias (sem por_ano/serie_mensal), "
             "reconstrua o dataset antes de gerar o relatório."
         )
     total = metricas["total"]
@@ -186,7 +186,7 @@ def gerar_relatorio(
             + _esc(v["descricao"])
             + ":</strong> "
             + _esc(v["valor"])
-            + (f" — {_esc(v['observacao'])}" if v.get("observacao") else "")
+            + (f", {_esc(v['observacao'])}" if v.get("observacao") else "")
             + "</li>"
             for v in estudo["valores"]
         )
@@ -202,7 +202,7 @@ def gerar_relatorio(
         blocos_contexto.append(
             '<article class="estudo">'
             f"<h3>{_esc(estudo['titulo'])}</h3>"
-            f'<p class="fonte">{_esc(estudo["autores"])} — '
+            f'<p class="fonte">{_esc(estudo["autores"])}, '
             f"divulgado em {_esc(fmt_data_iso(estudo['divulgacao']))}"
             + (f" ({_esc(estudo['edicao'])})" if estudo.get("edicao") else "")
             + "</p>"
@@ -221,20 +221,20 @@ def gerar_relatorio(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil ({fmt_ano_mes(cobertura["ano_mes_inicial"])}–{fmt_ano_mes(cobertura["ano_mes_final"])}).">
-<title>Fraudes no Pix — quanto some, quanto volta | pix-fraude-dados</title>
+<meta name="description" content="Análise reproduzível das fraudes no Pix com dados públicos do Banco Central do Brasil ({fmt_ano_mes(cobertura["ano_mes_inicial"])} a {fmt_ano_mes(cobertura["ano_mes_final"])}).">
+<title>Fraudes no Pix: quanto some, quanto volta | pix-fraude-dados</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topo">
 <p class="selo">Análise de dados · dados públicos do BCB · reproduzível</p>
-<h1>Fraudes no Pix: quanto some,<br>quanto volta — e por que tão pouco volta</h1>
+<h1>Fraudes no Pix: quanto some,<br>quanto volta, e por que tão pouco volta</h1>
 <p class="subtitulo">De {fmt_ano_mes(cobertura["ano_mes_inicial"])} a {fmt_ano_mes(cobertura["ano_mes_final"])} o Banco Central
 registrou <strong>{fmt_bilhoes(total["valor_aceito"])} em fraudes confirmadas</strong> no Pix.
 Só <strong>{fmt_percentual(total["taxa_devolucao"])}</strong> desse valor voltou às vítimas pelo
 Mecanismo Especial de Devolução (MED). Esta página mostra os números, mês a mês,
-a partir do dado aberto do BCB — e nada além dele.</p>
+a partir do dado aberto do BCB, e nada além dele.</p>
 <p class="meta">Fonte dos números desta página: Banco Central do Brasil, Estatísticas de Fraudes no Pix (MED),
 API de Dados Abertos (Olinda). Cobertura: {cobertura["meses_presentes"]} meses, sem lacunas.
 Gerado em {_esc(fmt_data_iso(str(gerado_em)))} a partir de <code>data/raw/</code> com DuckDB + Polars.</p>
@@ -253,7 +253,7 @@ Gerado em {_esc(fmt_data_iso(str(gerado_em)))} a partir de <code>data/raw/</code
 <section>
 <h2>O tamanho do rombo, ano a ano</h2>
 <p>O valor aceito como fraude cresceu todos os anos da série até 2025. A taxa de devolução
-— a fração do valor que volta — nunca passou de um dígito alto: o melhor ano devolveu
+, a fração do valor que volta, nunca passou de um dígito alto: o melhor ano devolveu
 menos de um quinto do que foi roubado.</p>
 <div class="grafico">{grafico_valor_ano}</div>
 <div class="grafico">{grafico_taxa_ano}</div>
@@ -272,12 +272,12 @@ contestações aceitas pelos bancos no MED. “Taxa de devolução” = valor de
 <section>
 <h2>Por que o dinheiro não volta</h2>
 <p>Do valor que não voltou, a maior parte esbarrou em saldo insuficiente na conta que
-recebeu o golpe — o dinheiro já tinha saído quando o bloqueio chegou. Conta encerrada
+recebeu o golpe, o dinheiro já tinha saído quando o bloqueio chegou. Conta encerrada
 e motivos diversos completam o quadro. O residual (valores ainda em disputa no fechamento
 do mês) foi de {fmt_bilhoes(total["valor_residual_nao_devolvido"])} no período.</p>
 <div class="rosca">{grafico_motivos}</div>
 <p>Em outras palavras: a corrida é contra o relógio. Cada minuto entre o Pix e a contestação
-é dinheiro que some da conta do golpista — e o MED 2.0 (obrigatório desde 02/02/2026,
+é dinheiro que some da conta do golpista, e o MED 2.0 (obrigatório desde 02/02/2026,
 Resolução BCB nº 493/2025) existe justamente para seguir o dinheiro além da primeira conta.</p>
 </section>
 
@@ -287,7 +287,7 @@ Resolução BCB nº 493/2025) existe justamente para seguir o dinheiro além da 
 No período, foram bloqueados cautelarmente <strong>{fmt_numero(bloqueios["qtde_total_bloqueado"])}</strong>
 Pix, somando <strong>{fmt_bilhoes(bloqueios["valor_total_bloqueado"])}</strong>. Desse total,
 <strong>{fmt_percentual(bloqueios["fatia_devolvida_valor"])}</strong> do valor foi devolvido às vítimas
-e o restante foi liberado ao recebedor — ou seja, a maior parte dos bloqueios cautelares
+e o restante foi liberado ao recebedor, ou seja, a maior parte dos bloqueios cautelares
 não vira devolução.</p>
 </section>
 
@@ -311,7 +311,7 @@ mostra se a fraude cresce mais rápido que o meio de pagamento.</p>
 <p>Em julho de 2026 o jornal O Povo+ compilou os dados do BCB e publicou: R$ 24,52 bilhões
 em fraudes entre jan/2022 e abr/2026, com 8,9% devolvidos. Recalculando a mesma janela
 direto do dado aberto, este projeto encontra <strong>{fmt_bilhoes(janela["valor_aceito"])}</strong>
-e <strong>{fmt_percentual(janela["taxa_devolucao"])}</strong> de devolução — diferença de
+e <strong>{fmt_percentual(janela["taxa_devolucao"])}</strong> de devolução, diferença de
 {fmt_bilhoes(abs(diferenca_valor))} no valor ({fmt_percentual(abs(diferenca_taxa), 2)} p.p. na taxa),
 compatível com arredondamento e com a revisão mensal que o BCB faz da série. A compilação
 está confirmada pelo dado aberto, e qualquer pessoa pode refazê-la com o notebook do repositório.</p>
@@ -329,9 +329,9 @@ total do cibercrime no Brasil. Não devem ser somados aos números do BCB.</p>
 <h2>Como reproduzir (e como contestar)</h2>
 <ol>
 <li><code>python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt</code></li>
-<li><code>.venv/bin/python scripts/fetch_bcb.py</code> — baixa o dado aberto do BCB para <code>data/raw/</code></li>
-<li><code>.venv/bin/python scripts/build_dataset.py</code> — constrói Bronze → Silver → Gold (DuckDB + Polars)</li>
-<li><code>.venv/bin/python scripts/analyze.py &amp;&amp; .venv/bin/python scripts/render_report.py</code> — recalcula as métricas e regenera esta página</li>
+<li><code>.venv/bin/python scripts/fetch_bcb.py</code>, baixa o dado aberto do BCB para <code>data/raw/</code></li>
+<li><code>.venv/bin/python scripts/build_dataset.py</code>, constrói Bronze → Silver → Gold (DuckDB + Polars)</li>
+<li><code>.venv/bin/python scripts/analyze.py &amp;&amp; .venv/bin/python scripts/render_report.py</code>, recalcula as métricas e regenera esta página</li>
 </ol>
 <p>Todo passo é determinístico: mesmos dados de entrada, mesmos números de saída.
 O notebook <code>notebooks/analise-pix-fraude.ipynb</code> executa a mesma análise, célula a célula.</p>
@@ -361,7 +361,7 @@ boletim de ocorrência.</li>
 </main>
 
 <footer>
-<p><strong>pix-fraude-dados</strong> — análise reproduzível das fraudes no Pix.
+<p><strong>pix-fraude-dados</strong>, análise reproduzível das fraudes no Pix.
 Dados: Banco Central do Brasil (dados abertos, licença ODbL).
 Código: MIT. Sem rastreamento, sem cookie, sem dado pessoal, sem JavaScript.</p>
 <p>Fontes e metodologia completas: <code>docs/fontes.md</code> e <code>docs/metodologia.md</code> no repositório.</p>
