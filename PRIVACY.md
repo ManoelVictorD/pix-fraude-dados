@@ -24,3 +24,14 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Sigilo após o término do tratamento (LGPD, artigo 47), 2026-12-30
+
+Neste projeto a prática é N/A por superfície inexistente, e a fronteira
+é esta: nenhum dado pessoal: a fonte do Banco Central é agregada por mês, sem pessoa, chave ou conta identificável. Sem dado pessoal não há controlador, operador ou
+pessoa interveniente com acesso para encerrar, nem cópia para recolher.
+Se uma fonte futura trouxer dado pessoal, o tratamento só entra com
+obrigação de sigilo registrada para quem acessa, encerramento de acesso
+ao sair da função ou do contrato, recolhimento ou apagamento de cópias
+com registro e conservação posterior somente para a finalidade
+autorizada, sob as mesmas medidas de segurança.

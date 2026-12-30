@@ -48,3 +48,29 @@ seria NÃO PASSA do próprio especialista.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `9d551fa4e2d6` (`9d551fa4e2d6ec17c145340fd7a5cb72ed93d3fa`) e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida ou N/A nomeado justificado por superfície, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 em cada classe obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados com valores estimados próprios deste repo, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável e teste de porta falsa com hipótese, limiar definido antes, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `8f91f1b016b9078945a0f0d6895793bbdb115c90`. Produto em questão:
+análise reproduzível das fraudes no Pix a partir do dado aberto do Banco Central. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | N/A |
+| ESP-11 | N/A |
+| ESP-12 | PASSA |
+| ESP-13 | N/A |
+| ESP-14 | PASSA |
+
+Aqui o produto é um pipeline de dados em lote, e a prática executável da passada foi o teste de pares sobre o resumo do período: quantidade de meses, fração devolvida e fração aceita variam juntas sobre linhas sintéticas na forma real do Banco Central, e o oráculo confere taxa de devolução, taxa de aceitação e ticket médio contra a aritmética esperada em cada caso gerado, com cobertura de pares medida e impressa na falha. Par inviável declarado: devolução maior que o valor aceito não entra no modelo, porque a fonte não produz esse estado e inventá-lo testaria um mundo que não existe. Não há rota web nem API servida pelo projeto, o relatório é HTML estático gerado, logo adulteração de método HTTP não tem onde bater. Também não há aplicativo macOS, dispositivo IoT nem serviço residente com orçamento de erro: o lote mensal e a página publicada têm frescor e reprodutibilidade como objetivos, registrados no SLO. O sigilo após o término é N/A porque a fonte é agregada por mês e não carrega dado pessoal; a fronteira ficou escrita no PRIVACY.md para o caso de uma fonte futura mudar isso.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.
