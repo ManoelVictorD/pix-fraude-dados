@@ -34,6 +34,8 @@ def TestOneInput(data: bytes) -> None:
     try:
         validar_linha_fraude(obj)
     except DadoInvalidoError:
+        # ESP-17: linha invalida e o desfecho esperado do fuzz; o que
+        # reprova e excecao de outro tipo escapar da validacao.
         pass
 
 

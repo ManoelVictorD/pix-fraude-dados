@@ -74,3 +74,23 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Relatório de fraude no Pix circula como número oficial. Se a coleta
+engole um erro sem avisar, o total publicado mente com cara de dado do
+BCB, e quem decide política pública decide sobre areia. A conferência
+de hoje mirou esse risco em cada prática.
+
+| Prática | Veredito | Onde foi conferido |
+|---|---|---|
+| ESP-15 | N/A | O relatório não usa imagem de conteúdo; raster só nas baselines visuais e o favicon é SVG, em `report/` e `tests/visual/` |
+| ESP-16 | PASSA | `report/index.html` tem título único e descritivo do relatório, página só, sem vista interna que peça título próprio |
+| ESP-17 | PASSA | O fuzz justifica a linha inválida esperada em `fuzz/fuzz_target.py`, o conferidor visual avisa pelo nome quando o seletor não aparece e o de links explica o arquivo ilegível |
+| ESP-18 | PASSA | `.env.example` novo lista as variáveis das ferramentas sem valor real e o `.gitignore` fecha `.env` e variantes com exceção do exemplo |
+| ESP-19 | PASSA | Dependency review só em pull request, SHA completo e `fail-on-severity: high` no `ci.yml` |
+| ESP-20 | PASSA | `docs/SLO.md` chama pessoa só com número errado no ar e correção ao alcance |
+| ESP-21 | N/A | Não há modelo: é estatística descritiva sobre dado aberto do BCB, notebook de análise sem treino nem serviço de inferência em `notebooks/` e `src/` |
+
+O notebook continua análise exploratória; se um dia virar modelo, a
+célula ESP-21 reabre e pede validação de esquema nos dois lados.

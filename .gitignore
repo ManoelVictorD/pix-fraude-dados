@@ -17,3 +17,8 @@ data/processed/pix_fraude.duckdb
 node_modules/
 coverage/
 .coverage
+
+# Ambiente local nunca entra no repo; so o exemplo sem valor real
+.env
+.env.*
+!.env.example

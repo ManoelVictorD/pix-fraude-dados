@@ -17,3 +17,14 @@ acima do limiar na janela longa e na curta ao mesmo tempo, janela curta
 perto de um doze avos da longa, chamado imediato só para queima rápida
 e tarefa para queima lenta, com precisão, cobertura e tempos de
 detecção e rearme medidos.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Aqui, chamar uma pessoa exige número errado no ar com potencial de
+virar manchete ou decisão: total de fraude, taxa de devolução ou série
+histórica divergindo da fonte do BCB depois de uma atualização. Nesse
+caso a ação é clara, retirar ou corrigir a publicação e registrar a
+divergência. Coleta que falhou uma vez e será refeita na próxima
+rodada, notebook lento e gráfico com legenda apertada não chamam
+ninguém de madrugada, porque o relatório de ontem continua verdadeiro
+enquanto o de hoje não sai.
